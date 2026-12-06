@@ -2,93 +2,321 @@
   <style>
 @font-face { font-family: 'Pretendard'; font-weight: 800; src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
 @font-face { font-family: 'Pretendard'; font-weight: 600; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
-#root { --ink: #1E1A15; --paper: #FBFAF6; --red: #D2362B; --pink: #E1306C; --green: #2E8B57; position: absolute; inset: 0; overflow: hidden; font-family: 'Pretendard', sans-serif; color: var(--ink); }
-#root * { box-sizing: border-box; }
-.card { position: absolute; left: 340px; top: 150px; width: 480px; padding: 16px 16px 14px; background: var(--paper);
-  border-radius: 20px; box-shadow: 0 18px 40px rgba(40,20,0,0.30); z-index: 5; }
-.card .photo { position: relative; width: 448px; height: 448px; border-radius: 8px; background: #ECE6DA; overflow: hidden; }
-.card .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.card .slot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font: 500 32px 'JetBrains Mono', monospace; color: #6F6555; }
-.card .cap { margin-top: 12px; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -0.01em; }
-.slipwrap { position: absolute; filter: drop-shadow(0 12px 16px rgba(40,20,0,0.28)); z-index: 3; }
-.slip { background: var(--paper); padding: 24px 32px 36px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 100.000% calc(100% - 12px), 97.500% 100%, 95.000% calc(100% - 12px), 92.500% 100%, 90.000% calc(100% - 12px), 87.500% 100%, 85.000% calc(100% - 12px), 82.500% 100%, 80.000% calc(100% - 12px), 77.500% 100%, 75.000% calc(100% - 12px), 72.500% 100%, 70.000% calc(100% - 12px), 67.500% 100%, 65.000% calc(100% - 12px), 62.500% 100%, 60.000% calc(100% - 12px), 57.500% 100%, 55.000% calc(100% - 12px), 52.500% 100%, 50.000% calc(100% - 12px), 47.500% 100%, 45.000% calc(100% - 12px), 42.500% 100%, 40.000% calc(100% - 12px), 37.500% 100%, 35.000% calc(100% - 12px), 32.500% 100%, 30.000% calc(100% - 12px), 27.500% 100%, 25.000% calc(100% - 12px), 22.500% 100%, 20.000% calc(100% - 12px), 17.500% 100%, 15.000% calc(100% - 12px), 12.500% 100%, 10.000% calc(100% - 12px), 7.500% 100%, 5.000% calc(100% - 12px), 2.500% 100%, 0.000% calc(100% - 12px));
-  font: 500 34px/1.4 'JetBrains Mono', 'Pretendard', monospace; color: var(--ink); white-space: pre; }
-.slip .ln { display: block; }
-.dim { color: #8A8172; }
-.red { color: var(--red); }
-.green { color: var(--green); }
-.pink { color: var(--pink); }
-.stamp { position: absolute; border: 6px solid var(--red); color: var(--red); border-radius: 8px; padding: 8px 22px;
-  font: 700 44px 'JetBrains Mono', monospace; white-space: nowrap; z-index: 8; background: rgba(251,250,246,0.82); }
-.clock { position: absolute; border-radius: 50%; background: #FBFAF6; border: 14px solid #2A241D;
-  box-shadow: 0 16px 34px rgba(40,20,0,0.32); z-index: 4; }
-.clock .num { position: absolute; font: 600 34px 'Pretendard'; width: 60px; text-align: center; }
-.clock .hand { position: absolute; left: 50%; bottom: 50%; background: #1E1A15; border-radius: 6px; transform-origin: 50% 100%; }
-.clock .pin { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #1E1A15; }
-.door { position: absolute; width: 300px; height: 400px; z-index: 4; }
-.door .frame { position: absolute; inset: -18px -18px 0 -18px; background: #5A3A1E; border-radius: 10px 10px 0 0;
-  box-shadow: 0 16px 30px rgba(40,20,0,0.35); }
-.door .inside { position: absolute; inset: 0; background: #2E1C0E; }
-.door .slab { position: absolute; inset: 0; background: #7A4E28; transform-origin: 0% 50%; z-index: 6; }
-.door .slab .pnl { position: absolute; left: 34px; right: 34px; border: 6px solid #6A4220; border-radius: 6px; }
-.door .slab .knob { position: absolute; right: 30px; top: 205px; width: 34px; height: 34px; border-radius: 50%; background: #C9A227;
-  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.25); }
-.door .sign { position: absolute; left: 40px; right: 40px; top: 150px; padding: 12px 0; background: var(--red); color: var(--paper);
-  font: 700 40px 'JetBrains Mono', monospace; text-align: center; border-radius: 6px; }
 
-.capline { position:absolute; left:0; right:0; bottom:120px; display:flex; justify-content:center; z-index:50; }
-.capline span { display:block; max-width:1400px; padding:16px 36px 18px; background:var(--paper); border-radius:14px;
-  font-weight:800; font-size:64px; line-height:1.2; letter-spacing:-0.02em; text-align:center; word-break:keep-all;
-  box-shadow:0 10px 22px rgba(40,20,0,0.25); }
-
+#root { position:absolute; inset:0; overflow:visible; font-family:'Pretendard',sans-serif; }
+.cg { position:absolute; left:0; right:0; bottom:110px; text-align:center; }
+.cg span { display:inline-block; max-width:1536px; padding:12px 30px; border-radius:14px; background:rgba(8,9,11,0.78);
+  font:600 40px/1.4 'Pretendard'; color:#F4F2EE; letter-spacing:-0.005em; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
-    <div class="capline clip" id="cap01" data-start="0.200" data-duration="1.800"><span id="cap01-t">글 하나 자동으로 올리기</span></div>
-    <div class="capline clip" id="cap02" data-start="2.200" data-duration="2.467"><span id="cap02-t">인스타는 글만 올릴 수 없다</span></div>
-    <div class="capline clip" id="cap03" data-start="5.000" data-duration="3.667"><span id="cap03-t">코드보다 테스트가 먼저</span></div>
-    <div class="capline clip" id="cap04" data-start="9.667" data-duration="3.000"><span id="cap04-t">같은 글이 두 번 올라갔다</span></div>
-    <div class="capline clip" id="cap05" data-start="14.000" data-duration="3.333"><span id="cap05-t">20시는 어느 나라의 20시?</span></div>
-    <div class="capline clip" id="cap06" data-start="17.667" data-duration="3.000"><span id="cap06-t">인스타는 바로 올리지 않는다</span></div>
-    <div class="capline clip" id="cap07" data-start="21.333" data-duration="2.667"><span id="cap07-t">영원히 기다리는 코드</span></div>
-    <div class="capline clip" id="cap08" data-start="25.333" data-duration="2.667"><span id="cap08-t">첫 응답은 거절이었다</span></div>
-    <div class="capline clip" id="cap09" data-start="28.167" data-duration="1.833"><span id="cap09-t">코드는 됐는데, 계정이 막혔다</span></div>
-    <div class="capline clip" id="cap10" data-start="30.167" data-duration="1.833"><span id="cap10-t">문서대로 했는데 메뉴가 없다</span></div>
-    <div class="capline clip" id="cap11" data-start="32.167" data-duration="1.833"><span id="cap11-t">토큰은 커밋 전에 막는다</span></div>
-    <div class="capline clip" id="cap12" data-start="35.000" data-duration="3.000"><span id="cap12-t">같은 서버가, 이번엔 대답했다</span></div>
-    <div class="capline clip" id="cap13" data-start="43.333" data-duration="4.667"><span id="cap13-t">한 번에 올라갔다</span></div>
-    <div class="capline clip" id="cap14" data-start="48.333" data-duration="5.667"><span id="cap14-t">이제 15분마다, 알아서</span></div>
+    <div class="cg" id="cap0"><span>이 게시물은 제가 직접 올리지 않았습니다.</span></div><div class="cg" id="cap1"><span>제가 만든 프로그램이, 예약해 둔 시각에 올렸습니다.</span></div><div class="cg" id="cap2"><span>그리고 이 첫 실제 게시는 한 번에 성공했습니다.</span></div><div class="cg" id="cap3"><span>운이 좋아서가 아닙니다.</span></div><div class="cg" id="cap4"><span>그 전에 아홉 번 틀렸기 때문입니다.</span></div><div class="cg" id="cap5"><span>테스트는 전부 통과했는데,</span></div><div class="cg" id="cap6"><span>실제로 돌려 보니 안 되는 경험,</span></div><div class="cg" id="cap7"><span>다들 있으실 겁니다.</span></div><div class="cg" id="cap8"><span>내 컴퓨터에선 잘 돌던 코드가,</span></div><div class="cg" id="cap9"><span>서버에서 이상하게 움직이는 경우도요.</span></div><div class="cg" id="cap10"><span>오늘은 인스타그램 자동 포스팅을 만들며 겪은 아홉 번의</span></div><div class="cg" id="cap11"><span>실패를, 하나씩 해부해 보겠습니다.</span></div><div class="cg" id="cap12"><span>질문은 하나입니다.</span></div><div class="cg" id="cap13"><span>실패는 어디서, 얼마나 일찍 겪어야 할까요?</span></div><div class="cg" id="cap14"><span>순서는 세 구간으로 나눴습니다.</span></div><div class="cg" id="cap15"><span>첫째, 테스트 안에서 잡은 실패 네 개입니다.</span></div><div class="cg" id="cap16"><span>둘째, 진짜 서버 앞에서 만난 실패 세 개입니다.</span></div><div class="cg" id="cap17"><span>셋째, 혼자 돌게 하면서 만난 실패 두 개입니다.</span></div><div class="cg" id="cap18"><span>실패마다 같은 순서로 보겠습니다.</span></div><div class="cg" id="cap19"><span>증상, 원인, 테스트, 수정,</span></div><div class="cg" id="cap20"><span>그리고 한 문장짜리 교훈입니다.</span></div><div class="cg" id="cap21"><span>노트를 하신다면, 이 다섯 칸을 그려 두시면 됩니다.</span></div><div class="cg" id="cap22"><span>먼저 무엇을 만들었는지부터 보겠습니다.</span></div><div class="cg" id="cap23"><span>시작은 빈 저장소였습니다.</span></div><div class="cg" id="cap24"><span>커밋이 하나도 없었습니다.</span></div><div class="cg" id="cap25"><span>목표는 미리 써 둔 글을,</span></div><div class="cg" id="cap26"><span>정해진 시각에 인스타그램에 자동으로 올리는 것입니다.</span></div><div class="cg" id="cap27"><span>그런데 인스타그램은 글만 올릴 수 없습니다.</span></div><div class="cg" id="cap28"><span>사진이 꼭 있어야 하고, 사진도 파일이 아니라 공개된</span></div><div class="cg" id="cap29"><span>URL로 받습니다.</span></div><div class="cg" id="cap30"><span>그래서 큐의 글 하나는 이렇게 생겼습니다.</span></div><div class="cg" id="cap31"><span>이미지 주소, 캡션, 예약 시각입니다.</span></div><div class="cg" id="cap32"><span>스케줄러는 일정한 간격으로 깨어나서 이 큐를 읽고,</span></div><div class="cg" id="cap33"><span>예약 시각이 지난 글을 올립니다.</span></div><div class="cg" id="cap34"><span>이 스케줄러는 테스트부터 만들었습니다.</span></div><div class="cg" id="cap35"><span>아직 없는 코드를 부르니,</span></div><div class="cg" id="cap36"><span>당연히 빨간불입니다.</span></div><div class="cg" id="cap37"><span>그다음에 코드를 써서 초록불로 바꿨습니다.</span></div><div class="cg" id="cap38"><span>테스트에서는 진짜 인스타그램 대신,</span></div><div class="cg" id="cap39"><span>요청을 기록만 하는 가짜 게시기를 씁니다.</span></div><div class="cg" id="cap40"><span>오늘 나올 실패 대부분이,</span></div><div class="cg" id="cap41"><span>이 가짜 앞에서 먼저 드러났습니다.</span></div><div class="cg" id="cap42"><span>첫 번째 실패입니다.</span></div><div class="cg" id="cap43"><span>같은 글이 두 번 올라갔습니다.</span></div><div class="cg" id="cap44"><span>증상입니다.</span></div><div class="cg" id="cap45"><span>스케줄러를 두 번 연달아 돌렸더니,</span></div><div class="cg" id="cap46"><span>게시 요청이 두 번 나갔습니다.</span></div><div class="cg" id="cap47"><span>기대한 값은 1, 실제 값은 2입니다.</span></div><div class="cg" id="cap48"><span>원인은 이 조건 하나입니다.</span></div><div class="cg" id="cap49"><span>예약 시각이 지났으면 올린다.</span></div><div class="cg" id="cap50"><span>스케줄러는 정해진 간격마다 같은 큐를 처음부터 다시</span></div><div class="cg" id="cap51"><span>읽습니다.</span></div><div class="cg" id="cap52"><span>이미 올린 글도 예약 시각은 여전히 지나 있으니,</span></div><div class="cg" id="cap53"><span>다음 실행에서 또 올라갑니다.</span></div><div class="cg" id="cap54"><span>테스트는 이 상황 그대로입니다.</span></div><div class="cg" id="cap55"><span>스케줄러를 두 번 부르고,</span></div><div class="cg" id="cap56"><span>게시된 글이 하나인지 확인합니다.</span></div><div class="cg" id="cap57"><span>수정은 간단합니다.</span></div><div class="cg" id="cap58"><span>올린 글에는 posted라는 상태를 적고,</span></div><div class="cg" id="cap59"><span>그 상태인 글은 건너뜁니다.</span></div><div class="cg" id="cap60"><span>이렇게 몇 번을 실행해도 결과가 같은 성질을,</span></div><div class="cg" id="cap61"><span>멱등성이라고 합니다.</span></div><div class="cg" id="cap62"><span>교훈입니다.</span></div><div class="cg" id="cap63"><span>자동으로 반복되는 코드는,</span></div><div class="cg" id="cap64"><span>두 번 실행돼도 안전해야 합니다.</span></div><div class="cg" id="cap65"><span>두 번째 실패입니다.</span></div><div class="cg" id="cap66"><span>실패한 글을 계속 다시 보냈습니다.</span></div><div class="cg" id="cap67"><span>이미지 주소가 깨진 글은,</span></div><div class="cg" id="cap68"><span>인스타그램이 Media download has</span></div><div class="cg" id="cap69"><span>failed라는 에러로 거절합니다.</span></div><div class="cg" id="cap70"><span>에러는 큐에 기록되고, 스케줄러는 다음 글로</span></div><div class="cg" id="cap71"><span>넘어갑니다.</span></div><div class="cg" id="cap72"><span>여기까지는 의도대로입니다.</span></div><div class="cg" id="cap73"><span>문제는 다음 실행입니다.</span></div><div class="cg" id="cap74"><span>게시된 글만 건너뛰게 했으니,</span></div><div class="cg" id="cap75"><span>실패한 글은 또 보내집니다.</span></div><div class="cg" id="cap76"><span>스케줄러가 15분마다 돈다면,</span></div><div class="cg" id="cap77"><span>깨진 글 하나가 하루에 96번 같은 거절을 받게</span></div><div class="cg" id="cap78"><span>됩니다.</span></div><div class="cg" id="cap79"><span>테스트로 확인해 보니, 거절당한 글이 두 번째 실행에서</span></div><div class="cg" id="cap80"><span>다시 나갔습니다.</span></div><div class="cg" id="cap81"><span>수정은 실패 상태도 건너뛰게 한 것입니다.</span></div><div class="cg" id="cap82"><span>실패한 글은 사람이 고쳐서 다시 넣습니다.</span></div><div class="cg" id="cap83"><span>하나 더 있습니다.</span></div><div class="cg" id="cap84"><span>처음 쓴 가짜 게시기는 상태를 들고 있어서 읽기</span></div><div class="cg" id="cap85"><span>어려웠고, 이 주소는 거절한다는 식으로 다시 썼습니다.</span></div><div class="cg" id="cap86"><span>테스트가 읽기 어려우면, 가짜부터 의심해야 합니다.</span></div><div class="cg" id="cap87"><span>교훈입니다.</span></div><div class="cg" id="cap88"><span>실패를 반복하는 자동화는,</span></div><div class="cg" id="cap89"><span>자동화가 아니라 스팸입니다.</span></div><div class="cg" id="cap90"><span>세 번째 실패입니다.</span></div><div class="cg" id="cap91"><span>글 하나 때문에 큐 전체가 멈췄습니다.</span></div><div class="cg" id="cap92"><span>그 전에, 보낼 수 없는 글을 인스타그램보다 먼저</span></div><div class="cg" id="cap93"><span>거르는 검증 규칙을 만들었습니다.</span></div><div class="cg" id="cap94"><span>캡션은 2200자, 해시태그는 30개까지,</span></div><div class="cg" id="cap95"><span>그리고 시간대 없는 예약 시각도 거릅니다.</span></div><div class="cg" id="cap96"><span>문제는 이 검증을 스케줄러에 연결하는 테스트에서</span></div><div class="cg" id="cap97"><span>나왔습니다.</span></div><div class="cg" id="cap98"><span>TypeError, can't compare</span></div><div class="cg" id="cap99"><span>offset-naive and offset-aware</span></div><div class="cg" id="cap100"><span>datetimes.</span></div><div class="cg" id="cap101"><span>시간대 없는 시각과 있는 시각은 비교할 수 없다는</span></div><div class="cg" id="cap102"><span>뜻입니다.</span></div><div class="cg" id="cap103"><span>큐에 시간대 없이 11시라고만 적힌 글이 있었습니다.</span></div><div class="cg" id="cap104"><span>저녁 8시라고 적으면, 서울의 8시일까요,</span></div><div class="cg" id="cap105"><span>서버가 있는 곳의 8시일까요?</span></div><div class="cg" id="cap106"><span>더 큰 문제는, 이 예외 때문에 뒤에 있던 정상 글까지</span></div><div class="cg" id="cap107"><span>못 올라갔다는 점입니다.</span></div><div class="cg" id="cap108"><span>테스트는 두 글을 함께 넣고,</span></div><div class="cg" id="cap109"><span>잘못된 글만 실패로 남는지 확인합니다.</span></div><div class="cg" id="cap110"><span>수정은 순서입니다.</span></div><div class="cg" id="cap111"><span>검증을 먼저 하고, 문제가 있는 글만 실패로 적고</span></div><div class="cg" id="cap112"><span>넘어갑니다.</span></div><div class="cg" id="cap113"><span>교훈입니다.</span></div><div class="cg" id="cap114"><span>시간대 없는 시각은 시각이 아닙니다.</span></div><div class="cg" id="cap115"><span>나쁜 데이터 하나가 전체를 멈추게 두면 안 됩니다.</span></div><div class="cg" id="cap116"><span>네 번째 실패입니다.</span></div><div class="cg" id="cap117"><span>영원히 기다리는 코드를 만들었습니다.</span></div><div class="cg" id="cap118"><span>먼저, 인스타그램은 바로 올리지 않습니다.</span></div><div class="cg" id="cap119"><span>컨테이너를 만들면, 인스타그램이 이미지 주소로 가서</span></div><div class="cg" id="cap120"><span>사진을 직접 가져갑니다.</span></div><div class="cg" id="cap121"><span>상태를 확인하다가, FINISHED가 되면 게시합니다.</span></div><div class="cg" id="cap122"><span>첫 구현은 상태를 한 번만 확인했습니다.</span></div><div class="cg" id="cap123"><span>아직 가져가는 중이어도 기다리지 않았습니다.</span></div><div class="cg" id="cap124"><span>세 번 확인해야 하는 테스트가 실패했고,</span></div><div class="cg" id="cap125"><span>5초 간격으로 다시 확인하게 고쳤습니다.</span></div><div class="cg" id="cap126"><span>다음 테스트는 상태가 ERROR일 때 멈추는지였습니다.</span></div><div class="cg" id="cap127"><span>결과는 IndexError,</span></div><div class="cg" id="cap128"><span>pop from empty list였습니다.</span></div><div class="cg" id="cap129"><span>코드가 ERROR를 무시하고 계속 물어보다가,</span></div><div class="cg" id="cap130"><span>가짜 서버의 응답이 바닥나서 멈춘 것입니다.</span></div><div class="cg" id="cap131"><span>가짜 서버였으니까 멈췄습니다.</span></div><div class="cg" id="cap132"><span>진짜 서버였다면 이 반복은 끝나지 않았을 겁니다.</span></div><div class="cg" id="cap133"><span>수정은 두 가지입니다.</span></div><div class="cg" id="cap134"><span>ERROR면 바로 실패로 처리하고,</span></div><div class="cg" id="cap135"><span>5초씩 12번, 그러니까 60초가 지나도 끝나지 않으면</span></div><div class="cg" id="cap136"><span>포기합니다.</span></div><div class="cg" id="cap137"><span>교훈입니다.</span></div><div class="cg" id="cap138"><span>기다리는 코드에는 반드시,</span></div><div class="cg" id="cap139"><span>그만 기다리는 조건이 있어야 합니다.</span></div><div class="cg" id="cap140"><span>여기까지 네 개는 모두, 진짜 인스타그램에 요청 한 번</span></div><div class="cg" id="cap141"><span>보내지 않고 찾았습니다.</span></div><div class="cg" id="cap142"><span>이제 진짜 서버 앞으로 가 보겠습니다.</span></div><div class="cg" id="cap143"><span>다섯 번째 실패입니다.</span></div><div class="cg" id="cap144"><span>첫 실제 요청이 거절당했습니다.</span></div><div class="cg" id="cap145"><span>계정도 없을 때, 실제 네트워크 코드를 붙이고 가짜</span></div><div class="cg" id="cap146"><span>토큰으로 진짜 Meta 서버에 요청을 보냈습니다.</span></div><div class="cg" id="cap147"><span>돌아온 답은 이것입니다.</span></div><div class="cg" id="cap148"><span>Invalid OAuth access token,</span></div><div class="cg" id="cap149"><span>code 190.</span></div><div class="cg" id="cap150"><span>토큰을 읽을 수 없다는 거절입니다.</span></div><div class="cg" id="cap151"><span>원인은 분명합니다.</span></div><div class="cg" id="cap152"><span>토큰이 가짜였으니까요.</span></div><div class="cg" id="cap153"><span>그런데 저는 이 에러를 보고 오히려 안심했습니다.</span></div><div class="cg" id="cap154"><span>요청이 Meta까지 갔고,</span></div><div class="cg" id="cap155"><span>진짜 에러가 돌아왔고, 그 에러가 큐에 그대로 기록됐기</span></div><div class="cg" id="cap156"><span>때문입니다.</span></div><div class="cg" id="cap157"><span>에러를 삼키지 않고 그대로 전달하게 만든 덕분입니다.</span></div><div class="cg" id="cap158"><span>테스트 17개도 모두 통과했습니다.</span></div><div class="cg" id="cap159"><span>남은 건 진짜 토큰을 받는 일뿐이었습니다.</span></div><div class="cg" id="cap160"><span>교훈입니다.</span></div><div class="cg" id="cap161"><span>첫 실제 요청은, 성공보다 정확한 실패를 확인하는 데</span></div><div class="cg" id="cap162"><span>의미가 있습니다.</span></div><div class="cg" id="cap163"><span>여섯 번째 실패는 코드 밖에서 났습니다.</span></div><div class="cg" id="cap164"><span>토큰을 받으려고 인스타그램 계정을 만들었는데,</span></div><div class="cg" id="cap165"><span>그게 일반 개인 계정이었습니다.</span></div><div class="cg" id="cap166"><span>Instagram API는 프로페셔널 계정,</span></div><div class="cg" id="cap167"><span>그러니까 비즈니스나 크리에이터 계정만 쓸 수 있습니다.</span></div><div class="cg" id="cap168"><span>코드는 다 됐는데, 계정 종류에서 막힌 겁니다.</span></div><div class="cg" id="cap169"><span>테스트로는 못 잡는 실패입니다.</span></div><div class="cg" id="cap170"><span>테스트는 내 코드를 검사하지,</span></div><div class="cg" id="cap171"><span>플랫폼의 규칙을 검사하지 않으니까요.</span></div><div class="cg" id="cap172"><span>해결은 프로페셔널 계정으로 전환하는 것입니다.</span></div><div class="cg" id="cap173"><span>대신 계정이 공개로 바뀝니다.</span></div><div class="cg" id="cap174"><span>교훈입니다.</span></div><div class="cg" id="cap175"><span>자동화의 첫 벽은 코드가 아니라,</span></div><div class="cg" id="cap176"><span>플랫폼의 규칙일 때가 많습니다.</span></div><div class="cg" id="cap177"><span>일곱 번째 실패입니다.</span></div><div class="cg" id="cap178"><span>문서대로 했는데, 메뉴가 없었습니다.</span></div><div class="cg" id="cap179"><span>토큰을 받으려면 Meta 앱에서 API setup</span></div><div class="cg" id="cap180"><span>with Instagram login이라는 메뉴로</span></div><div class="cg" id="cap181"><span>들어가야 했습니다.</span></div><div class="cg" id="cap182"><span>그런데 그 메뉴가 없었습니다.</span></div><div class="cg" id="cap183"><span>대신 API setup with unified</span></div><div class="cg" id="cap184"><span>login이라는 메뉴만 있었고,</span></div><div class="cg" id="cap185"><span>들어가니 비즈니스 포트폴리오부터 만들라고 했습니다.</span></div><div class="cg" id="cap186"><span>Meta가 새 앱의 기본 방식을 바꿔 둔 것입니다.</span></div><div class="cg" id="cap187"><span>접속 주소도 graph.instagram.com에서</span></div><div class="cg" id="cap188"><span>graph.facebook.com으로 바뀌었고,</span></div><div class="cg" id="cap189"><span>버전은 v27.0이었습니다.</span></div><div class="cg" id="cap190"><span>다행히 주소와 버전은 코드에 박지 않고 설정으로 빼</span></div><div class="cg" id="cap191"><span>두었습니다.</span></div><div class="cg" id="cap192"><span>그래서 기본값 두 줄만 바꿨고,</span></div><div class="cg" id="cap193"><span>테스트 17개는 그대로 통과했습니다.</span></div><div class="cg" id="cap194"><span>진짜 토큰으로 계정을 조회해 보니</span></div><div class="cg" id="cap195"><span>d2d_devtoday가 나왔습니다.</span></div><div class="cg" id="cap196"><span>하루 게시 한도는 100개,</span></div><div class="cg" id="cap197"><span>그중 0개를 쓴 상태였습니다.</span></div><div class="cg" id="cap198"><span>다섯 번째 실패에서 거절했던 같은 서버가,</span></div><div class="cg" id="cap199"><span>이번에는 대답했습니다.</span></div><div class="cg" id="cap200"><span>교훈입니다.</span></div><div class="cg" id="cap201"><span>플랫폼은 내 코드보다 빨리 바뀝니다.</span></div><div class="cg" id="cap202"><span>바뀔 만한 값은 설정으로 빼 두어야 합니다.</span></div><div class="cg" id="cap203"><span>그리고 드디어 첫 게시입니다.</span></div><div class="cg" id="cap204"><span>큐에 사진 한 장과 캡션 하나를 넣고,</span></div><div class="cg" id="cap205"><span>명령을 실행했습니다.</span></div><div class="cg" id="cap206"><span>first-post, posted.</span></div><div class="cg" id="cap207"><span>한 번에 올라갔습니다.</span></div><div class="cg" id="cap208"><span>코드는 한 줄도 고치지 않았습니다.</span></div><div class="cg" id="cap209"><span>가짜 서버로 짠 세 단계,</span></div><div class="cg" id="cap210"><span>컨테이너, 대기, 게시가 진짜 서버에서 그대로</span></div><div class="cg" id="cap211"><span>통했습니다.</span></div><div class="cg" id="cap212"><span>운이 아닙니다.</span></div><div class="cg" id="cap213"><span>실패 일곱 개를 먼저 다 겪어 둔 덕분입니다.</span></div><div class="cg" id="cap214"><span>하지만 아직은 제 노트북에서만 돕니다.</span></div><div class="cg" id="cap215"><span>노트북을 덮으면 예약 게시도 멈춥니다.</span></div><div class="cg" id="cap216"><span>여덟 번째 실패는, 프로그램을 서버로 옮기면서</span></div><div class="cg" id="cap217"><span>발견했습니다.</span></div><div class="cg" id="cap218"><span>그래서 GitHub Actions에서 15분마다 돌도록</span></div><div class="cg" id="cap219"><span>워크플로를 만들었습니다.</span></div><div class="cg" id="cap220"><span>그런데 실행 하나가 길어져서,</span></div><div class="cg" id="cap221"><span>다음 실행과 겹치면 어떻게 될까요?</span></div><div class="cg" id="cap222"><span>두 실행이 같은 큐를 동시에 읽습니다.</span></div><div class="cg" id="cap223"><span>둘 다 아직 올라가지 않은 글을 보고,</span></div><div class="cg" id="cap224"><span>둘 다 올립니다.</span></div><div class="cg" id="cap225"><span>첫 번째 실패였던, 같은 글이 두 번 올라가는 문제가</span></div><div class="cg" id="cap226"><span>다시 나타나는 겁니다.</span></div><div class="cg" id="cap227"><span>상태를 적는 것만으로는 못 막습니다.</span></div><div class="cg" id="cap228"><span>상태를 적기 전에, 다른 실행이 이미 큐를</span></div><div class="cg" id="cap229"><span>읽었으니까요.</span></div><div class="cg" id="cap230"><span>이 문제는 코드보다, 실행 환경에서 막는 편이</span></div><div class="cg" id="cap231"><span>간단했습니다.</span></div><div class="cg" id="cap232"><span>워크플로에 concurrency를 넣어,</span></div><div class="cg" id="cap233"><span>한 번에 하나만 돌고 나중 실행은 기다리게 했습니다.</span></div><div class="cg" id="cap234"><span>교훈입니다.</span></div><div class="cg" id="cap235"><span>혼자 돌 때 안전한 코드도,</span></div><div class="cg" id="cap236"><span>동시에 돌면 다시 위험해집니다.</span></div><div class="cg" id="cap237"><span>마지막 아홉 번째 실패는,</span></div><div class="cg" id="cap238"><span>아직 일어나지 않은 실패입니다.</span></div><div class="cg" id="cap239"><span>토큰에는 만료일이 있는데,</span></div><div class="cg" id="cap240"><span>토큰으로는 자기 만료일을 조회할 수 없었습니다.</span></div><div class="cg" id="cap241"><span>그래서 만료일을 쫓는 대신,</span></div><div class="cg" id="cap242"><span>만료돼도 티가 나게 만들기로 했습니다.</span></div><div class="cg" id="cap243"><span>예전 코드라면, 토큰이 죽는 순간 모든 글이 조용히</span></div><div class="cg" id="cap244"><span>실패로 기록됐을 겁니다.</span></div><div class="cg" id="cap245"><span>실패한 글은 다시 보내지 않으니,</span></div><div class="cg" id="cap246"><span>그대로 묻힙니다.</span></div><div class="cg" id="cap247"><span>아무도 모르게요.</span></div><div class="cg" id="cap248"><span>테스트부터 썼습니다.</span></div><div class="cg" id="cap249"><span>아직 없는 AuthError를 부르니,</span></div><div class="cg" id="cap250"><span>불러오는 단계에서 실패합니다.</span></div><div class="cg" id="cap251"><span>수정 후에는 code 190이 오면 글은 대기 상태로</span></div><div class="cg" id="cap252"><span>두고, 실행 자체를 멈춥니다.</span></div><div class="cg" id="cap253"><span>만료된 토큰으로 직접 돌려 보면,</span></div><div class="cg" id="cap254"><span>이렇게 시끄럽게 실패합니다.</span></div><div class="cg" id="cap255"><span>종료 코드는 3입니다.</span></div><div class="cg" id="cap256"><span>GitHub Actions에서는 실행이 실패로 끝나고,</span></div><div class="cg" id="cap257"><span>GitHub이 메일로 알려 줍니다.</span></div><div class="cg" id="cap258"><span>테스트는 19개가 됐습니다.</span></div><div class="cg" id="cap259"><span>교훈입니다.</span></div><div class="cg" id="cap260"><span>자동화의 진짜 적은 시끄러운 에러가 아니라,</span></div><div class="cg" id="cap261"><span>조용한 실패입니다.</span></div><div class="cg" id="cap262"><span>정리해 보겠습니다.</span></div><div class="cg" id="cap263"><span>아홉 번의 실패 중 네 개는 테스트 안에서,</span></div><div class="cg" id="cap264"><span>진짜 서버에 요청 한 번 보내지 않고 잡았습니다.</span></div><div class="cg" id="cap265"><span>세 개는 진짜 서버와 플랫폼 앞에서 만났고,</span></div><div class="cg" id="cap266"><span>두 개는 혼자 돌게 하면서 만났습니다.</span></div><div class="cg" id="cap267"><span>첫 게시가 한 번에 된 건,</span></div><div class="cg" id="cap268"><span>실패를 테스트 안에서 먼저 겪어 둔 덕분입니다.</span></div><div class="cg" id="cap269"><span>처음 질문으로 돌아가 보겠습니다.</span></div><div class="cg" id="cap270"><span>실패는 어디서, 얼마나 일찍 겪어야 할까요?</span></div><div class="cg" id="cap271"><span>답은, 가능한 한 일찍, 그리고 가장 싸게 겪을 수</span></div><div class="cg" id="cap272"><span>있는 곳에서입니다.</span></div><div class="cg" id="cap273"><span>저한테는 그곳이 가짜 서버 앞이었습니다.</span></div><div class="cg" id="cap274"><span>마지막으로, 오늘 나온 말을 다시 짚어 보겠습니다.</span></div><div class="cg" id="cap275"><span>테스트 주도 개발, TDD.</span></div><div class="cg" id="cap276"><span>코드보다 테스트를 먼저 쓰고,</span></div><div class="cg" id="cap277"><span>빨간불을 확인한 다음 코드를 씁니다.</span></div><div class="cg" id="cap278"><span>가짜 객체.</span></div><div class="cg" id="cap279"><span>진짜 서버 대신 요청을 기록하거나 정해진 답을 주는</span></div><div class="cg" id="cap280"><span>대역입니다.</span></div><div class="cg" id="cap281"><span>멱등성.</span></div><div class="cg" id="cap282"><span>몇 번을 실행해도 결과가 같은 성질입니다.</span></div><div class="cg" id="cap283"><span>naive와 aware.</span></div><div class="cg" id="cap284"><span>시간대가 없는 시각과 있는 시각입니다.</span></div><div class="cg" id="cap285"><span>폴링과 타임아웃.</span></div><div class="cg" id="cap286"><span>상태를 주기적으로 묻는 것과,</span></div><div class="cg" id="cap287"><span>그만 묻는 조건입니다.</span></div><div class="cg" id="cap288"><span>code 190.</span></div><div class="cg" id="cap289"><span>토큰이 잘못됐거나 만료됐을 때 Meta가 돌려주는 에러</span></div><div class="cg" id="cap290"><span>코드입니다.</span></div><div class="cg" id="cap291"><span>프로페셔널 계정.</span></div><div class="cg" id="cap292"><span>Instagram API를 쓸 수 있는 비즈니스 또는</span></div><div class="cg" id="cap293"><span>크리에이터 계정입니다.</span></div><div class="cg" id="cap294"><span>동시 실행 제어.</span></div><div class="cg" id="cap295"><span>같은 작업이 겹쳐 돌지 않도록,</span></div><div class="cg" id="cap296"><span>하나씩 줄 세우는 것입니다.</span></div><div class="cg" id="cap297"><span>조용한 실패.</span></div><div class="cg" id="cap298"><span>실패했는데 아무도 모르는 상태입니다.</span></div><div class="cg" id="cap299"><span>실패는 피할 수 없습니다.</span></div><div class="cg" id="cap300"><span>다만 어디서 겪을지는 고를 수 있습니다.</span></div><div class="cg" id="cap301"><span>들어 주셔서 감사합니다.</span></div>
   </div>
   <script>
+    gsap.set(".cg", { opacity: 0, visibility: "hidden" });
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#cap01-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 0.200);
-    tl.to("#cap01-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 1.880);
-    tl.fromTo("#cap02-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 2.200);
-    tl.to("#cap02-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 4.547);
-    tl.fromTo("#cap03-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 5.000);
-    tl.to("#cap03-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 8.547);
-    tl.fromTo("#cap04-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 9.667);
-    tl.to("#cap04-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 12.547);
-    tl.fromTo("#cap05-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 14.000);
-    tl.to("#cap05-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 17.213);
-    tl.fromTo("#cap06-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 17.667);
-    tl.to("#cap06-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 20.547);
-    tl.fromTo("#cap07-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 21.333);
-    tl.to("#cap07-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 23.880);
-    tl.fromTo("#cap08-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 25.333);
-    tl.to("#cap08-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 27.880);
-    tl.fromTo("#cap09-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 28.167);
-    tl.to("#cap09-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 29.880);
-    tl.fromTo("#cap10-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 30.167);
-    tl.to("#cap10-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 31.880);
-    tl.fromTo("#cap11-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 32.167);
-    tl.to("#cap11-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 33.880);
-    tl.fromTo("#cap12-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 35.000);
-    tl.to("#cap12-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 37.880);
-    tl.fromTo("#cap13-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 43.333);
-    tl.to("#cap13-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 47.880);
-    tl.fromTo("#cap14-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }, 48.333);
-    tl.to("#cap14-t", { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 53.880);
+    tl.set("#cap0", {opacity:1, visibility:"visible"}, 0.550); tl.set("#cap0", {opacity:0, visibility:"hidden"}, 3.380);
+    tl.set("#cap1", {opacity:1, visibility:"visible"}, 3.410); tl.set("#cap1", {opacity:0, visibility:"hidden"}, 7.150);
+    tl.set("#cap2", {opacity:1, visibility:"visible"}, 7.180); tl.set("#cap2", {opacity:0, visibility:"hidden"}, 10.295);
+    tl.set("#cap3", {opacity:1, visibility:"visible"}, 10.325); tl.set("#cap3", {opacity:0, visibility:"hidden"}, 12.075);
+    tl.set("#cap4", {opacity:1, visibility:"visible"}, 12.105); tl.set("#cap4", {opacity:0, visibility:"hidden"}, 14.405);
+    tl.set("#cap5", {opacity:1, visibility:"visible"}, 14.435); tl.set("#cap5", {opacity:0, visibility:"hidden"}, 16.235);
+    tl.set("#cap6", {opacity:1, visibility:"visible"}, 16.265); tl.set("#cap6", {opacity:0, visibility:"hidden"}, 18.218);
+    tl.set("#cap7", {opacity:1, visibility:"visible"}, 18.248); tl.set("#cap7", {opacity:0, visibility:"hidden"}, 19.910);
+    tl.set("#cap8", {opacity:1, visibility:"visible"}, 19.940); tl.set("#cap8", {opacity:0, visibility:"hidden"}, 21.769);
+    tl.set("#cap9", {opacity:1, visibility:"visible"}, 21.799); tl.set("#cap9", {opacity:0, visibility:"hidden"}, 24.520);
+    tl.set("#cap10", {opacity:1, visibility:"visible"}, 24.550); tl.set("#cap10", {opacity:0, visibility:"hidden"}, 27.861);
+    tl.set("#cap11", {opacity:1, visibility:"visible"}, 27.891); tl.set("#cap11", {opacity:0, visibility:"hidden"}, 30.505);
+    tl.set("#cap12", {opacity:1, visibility:"visible"}, 30.535); tl.set("#cap12", {opacity:0, visibility:"hidden"}, 32.005);
+    tl.set("#cap13", {opacity:1, visibility:"visible"}, 32.035); tl.set("#cap13", {opacity:0, visibility:"hidden"}, 35.470);
+    tl.set("#cap14", {opacity:1, visibility:"visible"}, 36.720); tl.set("#cap14", {opacity:0, visibility:"hidden"}, 38.870);
+    tl.set("#cap15", {opacity:1, visibility:"visible"}, 38.900); tl.set("#cap15", {opacity:0, visibility:"hidden"}, 42.360);
+    tl.set("#cap16", {opacity:1, visibility:"visible"}, 42.390); tl.set("#cap16", {opacity:0, visibility:"hidden"}, 45.985);
+    tl.set("#cap17", {opacity:1, visibility:"visible"}, 46.015); tl.set("#cap17", {opacity:0, visibility:"hidden"}, 49.690);
+    tl.set("#cap18", {opacity:1, visibility:"visible"}, 49.720); tl.set("#cap18", {opacity:0, visibility:"hidden"}, 52.115);
+    tl.set("#cap19", {opacity:1, visibility:"visible"}, 52.145); tl.set("#cap19", {opacity:0, visibility:"hidden"}, 55.153);
+    tl.set("#cap20", {opacity:1, visibility:"visible"}, 55.183); tl.set("#cap20", {opacity:0, visibility:"hidden"}, 58.745);
+    tl.set("#cap21", {opacity:1, visibility:"visible"}, 58.775); tl.set("#cap21", {opacity:0, visibility:"hidden"}, 62.370);
+    tl.set("#cap22", {opacity:1, visibility:"visible"}, 63.620); tl.set("#cap22", {opacity:0, visibility:"hidden"}, 66.455);
+    tl.set("#cap23", {opacity:1, visibility:"visible"}, 66.485); tl.set("#cap23", {opacity:0, visibility:"hidden"}, 68.595);
+    tl.set("#cap24", {opacity:1, visibility:"visible"}, 68.625); tl.set("#cap24", {opacity:0, visibility:"hidden"}, 70.480);
+    tl.set("#cap25", {opacity:1, visibility:"visible"}, 70.510); tl.set("#cap25", {opacity:0, visibility:"hidden"}, 71.862);
+    tl.set("#cap26", {opacity:1, visibility:"visible"}, 71.892); tl.set("#cap26", {opacity:0, visibility:"hidden"}, 75.500);
+    tl.set("#cap27", {opacity:1, visibility:"visible"}, 75.530); tl.set("#cap27", {opacity:0, visibility:"hidden"}, 78.380);
+    tl.set("#cap28", {opacity:1, visibility:"visible"}, 78.410); tl.set("#cap28", {opacity:0, visibility:"hidden"}, 81.439);
+    tl.set("#cap29", {opacity:1, visibility:"visible"}, 81.469); tl.set("#cap29", {opacity:0, visibility:"hidden"}, 83.010);
+    tl.set("#cap30", {opacity:1, visibility:"visible"}, 83.040); tl.set("#cap30", {opacity:0, visibility:"hidden"}, 85.645);
+    tl.set("#cap31", {opacity:1, visibility:"visible"}, 85.675); tl.set("#cap31", {opacity:0, visibility:"hidden"}, 89.430);
+    tl.set("#cap32", {opacity:1, visibility:"visible"}, 89.460); tl.set("#cap32", {opacity:0, visibility:"hidden"}, 92.684);
+    tl.set("#cap33", {opacity:1, visibility:"visible"}, 92.714); tl.set("#cap33", {opacity:0, visibility:"hidden"}, 95.075);
+    tl.set("#cap34", {opacity:1, visibility:"visible"}, 95.105); tl.set("#cap34", {opacity:0, visibility:"hidden"}, 97.800);
+    tl.set("#cap35", {opacity:1, visibility:"visible"}, 97.830); tl.set("#cap35", {opacity:0, visibility:"hidden"}, 99.353);
+    tl.set("#cap36", {opacity:1, visibility:"visible"}, 99.383); tl.set("#cap36", {opacity:0, visibility:"hidden"}, 101.085);
+    tl.set("#cap37", {opacity:1, visibility:"visible"}, 101.115); tl.set("#cap37", {opacity:0, visibility:"hidden"}, 103.950);
+    tl.set("#cap38", {opacity:1, visibility:"visible"}, 103.980); tl.set("#cap38", {opacity:0, visibility:"hidden"}, 106.282);
+    tl.set("#cap39", {opacity:1, visibility:"visible"}, 106.312); tl.set("#cap39", {opacity:0, visibility:"hidden"}, 109.225);
+    tl.set("#cap40", {opacity:1, visibility:"visible"}, 109.255); tl.set("#cap40", {opacity:0, visibility:"hidden"}, 110.881);
+    tl.set("#cap41", {opacity:1, visibility:"visible"}, 110.911); tl.set("#cap41", {opacity:0, visibility:"hidden"}, 113.520);
+    tl.set("#cap42", {opacity:1, visibility:"visible"}, 114.770); tl.set("#cap42", {opacity:0, visibility:"hidden"}, 116.360);
+    tl.set("#cap43", {opacity:1, visibility:"visible"}, 116.390); tl.set("#cap43", {opacity:0, visibility:"hidden"}, 118.415);
+    tl.set("#cap44", {opacity:1, visibility:"visible"}, 118.445); tl.set("#cap44", {opacity:0, visibility:"hidden"}, 119.605);
+    tl.set("#cap45", {opacity:1, visibility:"visible"}, 119.635); tl.set("#cap45", {opacity:0, visibility:"hidden"}, 121.898);
+    tl.set("#cap46", {opacity:1, visibility:"visible"}, 121.928); tl.set("#cap46", {opacity:0, visibility:"hidden"}, 124.205);
+    tl.set("#cap47", {opacity:1, visibility:"visible"}, 124.235); tl.set("#cap47", {opacity:0, visibility:"hidden"}, 127.430);
+    tl.set("#cap48", {opacity:1, visibility:"visible"}, 127.460); tl.set("#cap48", {opacity:0, visibility:"hidden"}, 129.465);
+    tl.set("#cap49", {opacity:1, visibility:"visible"}, 129.495); tl.set("#cap49", {opacity:0, visibility:"hidden"}, 131.660);
+    tl.set("#cap50", {opacity:1, visibility:"visible"}, 131.690); tl.set("#cap50", {opacity:0, visibility:"hidden"}, 134.826);
+    tl.set("#cap51", {opacity:1, visibility:"visible"}, 134.856); tl.set("#cap51", {opacity:0, visibility:"hidden"}, 135.865);
+    tl.set("#cap52", {opacity:1, visibility:"visible"}, 135.895); tl.set("#cap52", {opacity:0, visibility:"hidden"}, 138.859);
+    tl.set("#cap53", {opacity:1, visibility:"visible"}, 138.889); tl.set("#cap53", {opacity:0, visibility:"hidden"}, 141.125);
+    tl.set("#cap54", {opacity:1, visibility:"visible"}, 141.155); tl.set("#cap54", {opacity:0, visibility:"hidden"}, 143.345);
+    tl.set("#cap55", {opacity:1, visibility:"visible"}, 143.375); tl.set("#cap55", {opacity:0, visibility:"hidden"}, 144.938);
+    tl.set("#cap56", {opacity:1, visibility:"visible"}, 144.968); tl.set("#cap56", {opacity:0, visibility:"hidden"}, 147.430);
+    tl.set("#cap57", {opacity:1, visibility:"visible"}, 147.460); tl.set("#cap57", {opacity:0, visibility:"hidden"}, 149.035);
+    tl.set("#cap58", {opacity:1, visibility:"visible"}, 149.065); tl.set("#cap58", {opacity:0, visibility:"hidden"}, 151.710);
+    tl.set("#cap59", {opacity:1, visibility:"visible"}, 151.740); tl.set("#cap59", {opacity:0, visibility:"hidden"}, 153.720);
+    tl.set("#cap60", {opacity:1, visibility:"visible"}, 153.750); tl.set("#cap60", {opacity:0, visibility:"hidden"}, 156.465);
+    tl.set("#cap61", {opacity:1, visibility:"visible"}, 156.495); tl.set("#cap61", {opacity:0, visibility:"hidden"}, 158.290);
+    tl.set("#cap62", {opacity:1, visibility:"visible"}, 158.440); tl.set("#cap62", {opacity:0, visibility:"hidden"}, 159.480);
+    tl.set("#cap63", {opacity:1, visibility:"visible"}, 159.510); tl.set("#cap63", {opacity:0, visibility:"hidden"}, 161.144);
+    tl.set("#cap64", {opacity:1, visibility:"visible"}, 161.174); tl.set("#cap64", {opacity:0, visibility:"hidden"}, 163.465);
+    tl.set("#cap65", {opacity:1, visibility:"visible"}, 164.715); tl.set("#cap65", {opacity:0, visibility:"hidden"}, 166.360);
+    tl.set("#cap66", {opacity:1, visibility:"visible"}, 166.390); tl.set("#cap66", {opacity:0, visibility:"hidden"}, 168.840);
+    tl.set("#cap67", {opacity:1, visibility:"visible"}, 168.870); tl.set("#cap67", {opacity:0, visibility:"hidden"}, 170.017);
+    tl.set("#cap68", {opacity:1, visibility:"visible"}, 170.047); tl.set("#cap68", {opacity:0, visibility:"hidden"}, 172.371);
+    tl.set("#cap69", {opacity:1, visibility:"visible"}, 172.401); tl.set("#cap69", {opacity:0, visibility:"hidden"}, 174.510);
+    tl.set("#cap70", {opacity:1, visibility:"visible"}, 174.540); tl.set("#cap70", {opacity:0, visibility:"hidden"}, 177.257);
+    tl.set("#cap71", {opacity:1, visibility:"visible"}, 177.287); tl.set("#cap71", {opacity:0, visibility:"hidden"}, 178.485);
+    tl.set("#cap72", {opacity:1, visibility:"visible"}, 178.515); tl.set("#cap72", {opacity:0, visibility:"hidden"}, 180.515);
+    tl.set("#cap73", {opacity:1, visibility:"visible"}, 180.545); tl.set("#cap73", {opacity:0, visibility:"hidden"}, 182.460);
+    tl.set("#cap74", {opacity:1, visibility:"visible"}, 182.490); tl.set("#cap74", {opacity:0, visibility:"hidden"}, 184.428);
+    tl.set("#cap75", {opacity:1, visibility:"visible"}, 184.458); tl.set("#cap75", {opacity:0, visibility:"hidden"}, 186.565);
+    tl.set("#cap76", {opacity:1, visibility:"visible"}, 186.595); tl.set("#cap76", {opacity:0, visibility:"hidden"}, 188.597);
+    tl.set("#cap77", {opacity:1, visibility:"visible"}, 188.627); tl.set("#cap77", {opacity:0, visibility:"hidden"}, 191.354);
+    tl.set("#cap78", {opacity:1, visibility:"visible"}, 191.384); tl.set("#cap78", {opacity:0, visibility:"hidden"}, 192.255);
+    tl.set("#cap79", {opacity:1, visibility:"visible"}, 192.285); tl.set("#cap79", {opacity:0, visibility:"hidden"}, 195.568);
+    tl.set("#cap80", {opacity:1, visibility:"visible"}, 195.598); tl.set("#cap80", {opacity:0, visibility:"hidden"}, 197.040);
+    tl.set("#cap81", {opacity:1, visibility:"visible"}, 197.070); tl.set("#cap81", {opacity:0, visibility:"hidden"}, 199.930);
+    tl.set("#cap82", {opacity:1, visibility:"visible"}, 199.960); tl.set("#cap82", {opacity:0, visibility:"hidden"}, 202.920);
+    tl.set("#cap83", {opacity:1, visibility:"visible"}, 202.950); tl.set("#cap83", {opacity:0, visibility:"hidden"}, 204.295);
+    tl.set("#cap84", {opacity:1, visibility:"visible"}, 204.325); tl.set("#cap84", {opacity:0, visibility:"hidden"}, 207.057);
+    tl.set("#cap85", {opacity:1, visibility:"visible"}, 207.087); tl.set("#cap85", {opacity:0, visibility:"hidden"}, 210.865);
+    tl.set("#cap86", {opacity:1, visibility:"visible"}, 210.895); tl.set("#cap86", {opacity:0, visibility:"hidden"}, 214.555);
+    tl.set("#cap87", {opacity:1, visibility:"visible"}, 214.705); tl.set("#cap87", {opacity:0, visibility:"hidden"}, 215.745);
+    tl.set("#cap88", {opacity:1, visibility:"visible"}, 215.775); tl.set("#cap88", {opacity:0, visibility:"hidden"}, 217.377);
+    tl.set("#cap89", {opacity:1, visibility:"visible"}, 217.407); tl.set("#cap89", {opacity:0, visibility:"hidden"}, 219.525);
+    tl.set("#cap90", {opacity:1, visibility:"visible"}, 220.775); tl.set("#cap90", {opacity:0, visibility:"hidden"}, 222.440);
+    tl.set("#cap91", {opacity:1, visibility:"visible"}, 222.470); tl.set("#cap91", {opacity:0, visibility:"hidden"}, 224.980);
+    tl.set("#cap92", {opacity:1, visibility:"visible"}, 225.010); tl.set("#cap92", {opacity:0, visibility:"hidden"}, 227.786);
+    tl.set("#cap93", {opacity:1, visibility:"visible"}, 227.816); tl.set("#cap93", {opacity:0, visibility:"hidden"}, 230.210);
+    tl.set("#cap94", {opacity:1, visibility:"visible"}, 230.240); tl.set("#cap94", {opacity:0, visibility:"hidden"}, 233.489);
+    tl.set("#cap95", {opacity:1, visibility:"visible"}, 233.519); tl.set("#cap95", {opacity:0, visibility:"hidden"}, 236.760);
+    tl.set("#cap96", {opacity:1, visibility:"visible"}, 236.790); tl.set("#cap96", {opacity:0, visibility:"hidden"}, 239.576);
+    tl.set("#cap97", {opacity:1, visibility:"visible"}, 239.606); tl.set("#cap97", {opacity:0, visibility:"hidden"}, 240.700);
+    tl.set("#cap98", {opacity:1, visibility:"visible"}, 240.730); tl.set("#cap98", {opacity:0, visibility:"hidden"}, 242.350);
+    tl.set("#cap99", {opacity:1, visibility:"visible"}, 242.380); tl.set("#cap99", {opacity:0, visibility:"hidden"}, 244.375);
+    tl.set("#cap100", {opacity:1, visibility:"visible"}, 244.405); tl.set("#cap100", {opacity:0, visibility:"hidden"}, 245.485);
+    tl.set("#cap101", {opacity:1, visibility:"visible"}, 245.515); tl.set("#cap101", {opacity:0, visibility:"hidden"}, 248.301);
+    tl.set("#cap102", {opacity:1, visibility:"visible"}, 248.331); tl.set("#cap102", {opacity:0, visibility:"hidden"}, 249.325);
+    tl.set("#cap103", {opacity:1, visibility:"visible"}, 249.355); tl.set("#cap103", {opacity:0, visibility:"hidden"}, 252.650);
+    tl.set("#cap104", {opacity:1, visibility:"visible"}, 252.680); tl.set("#cap104", {opacity:0, visibility:"hidden"}, 255.880);
+    tl.set("#cap105", {opacity:1, visibility:"visible"}, 255.910); tl.set("#cap105", {opacity:0, visibility:"hidden"}, 258.410);
+    tl.set("#cap106", {opacity:1, visibility:"visible"}, 258.440); tl.set("#cap106", {opacity:0, visibility:"hidden"}, 261.649);
+    tl.set("#cap107", {opacity:1, visibility:"visible"}, 261.679); tl.set("#cap107", {opacity:0, visibility:"hidden"}, 263.665);
+    tl.set("#cap108", {opacity:1, visibility:"visible"}, 263.695); tl.set("#cap108", {opacity:0, visibility:"hidden"}, 265.461);
+    tl.set("#cap109", {opacity:1, visibility:"visible"}, 265.491); tl.set("#cap109", {opacity:0, visibility:"hidden"}, 268.325);
+    tl.set("#cap110", {opacity:1, visibility:"visible"}, 268.355); tl.set("#cap110", {opacity:0, visibility:"hidden"}, 269.885);
+    tl.set("#cap111", {opacity:1, visibility:"visible"}, 269.915); tl.set("#cap111", {opacity:0, visibility:"hidden"}, 273.008);
+    tl.set("#cap112", {opacity:1, visibility:"visible"}, 273.038); tl.set("#cap112", {opacity:0, visibility:"hidden"}, 274.325);
+    tl.set("#cap113", {opacity:1, visibility:"visible"}, 274.475); tl.set("#cap113", {opacity:0, visibility:"hidden"}, 275.515);
+    tl.set("#cap114", {opacity:1, visibility:"visible"}, 275.545); tl.set("#cap114", {opacity:0, visibility:"hidden"}, 278.010);
+    tl.set("#cap115", {opacity:1, visibility:"visible"}, 278.040); tl.set("#cap115", {opacity:0, visibility:"hidden"}, 281.340);
+    tl.set("#cap116", {opacity:1, visibility:"visible"}, 282.590); tl.set("#cap116", {opacity:0, visibility:"hidden"}, 284.260);
+    tl.set("#cap117", {opacity:1, visibility:"visible"}, 284.290); tl.set("#cap117", {opacity:0, visibility:"hidden"}, 286.755);
+    tl.set("#cap118", {opacity:1, visibility:"visible"}, 286.785); tl.set("#cap118", {opacity:0, visibility:"hidden"}, 289.950);
+    tl.set("#cap119", {opacity:1, visibility:"visible"}, 289.980); tl.set("#cap119", {opacity:0, visibility:"hidden"}, 293.099);
+    tl.set("#cap120", {opacity:1, visibility:"visible"}, 293.129); tl.set("#cap120", {opacity:0, visibility:"hidden"}, 294.925);
+    tl.set("#cap121", {opacity:1, visibility:"visible"}, 294.955); tl.set("#cap121", {opacity:0, visibility:"hidden"}, 298.435);
+    tl.set("#cap122", {opacity:1, visibility:"visible"}, 298.465); tl.set("#cap122", {opacity:0, visibility:"hidden"}, 301.020);
+    tl.set("#cap123", {opacity:1, visibility:"visible"}, 301.050); tl.set("#cap123", {opacity:0, visibility:"hidden"}, 303.855);
+    tl.set("#cap124", {opacity:1, visibility:"visible"}, 303.885); tl.set("#cap124", {opacity:0, visibility:"hidden"}, 306.366);
+    tl.set("#cap125", {opacity:1, visibility:"visible"}, 306.396); tl.set("#cap125", {opacity:0, visibility:"hidden"}, 309.345);
+    tl.set("#cap126", {opacity:1, visibility:"visible"}, 309.375); tl.set("#cap126", {opacity:0, visibility:"hidden"}, 312.575);
+    tl.set("#cap127", {opacity:1, visibility:"visible"}, 312.605); tl.set("#cap127", {opacity:0, visibility:"hidden"}, 313.919);
+    tl.set("#cap128", {opacity:1, visibility:"visible"}, 313.949); tl.set("#cap128", {opacity:0, visibility:"hidden"}, 316.255);
+    tl.set("#cap129", {opacity:1, visibility:"visible"}, 316.285); tl.set("#cap129", {opacity:0, visibility:"hidden"}, 318.961);
+    tl.set("#cap130", {opacity:1, visibility:"visible"}, 318.991); tl.set("#cap130", {opacity:0, visibility:"hidden"}, 321.730);
+    tl.set("#cap131", {opacity:1, visibility:"visible"}, 321.760); tl.set("#cap131", {opacity:0, visibility:"hidden"}, 324.020);
+    tl.set("#cap132", {opacity:1, visibility:"visible"}, 324.050); tl.set("#cap132", {opacity:0, visibility:"hidden"}, 327.655);
+    tl.set("#cap133", {opacity:1, visibility:"visible"}, 327.685); tl.set("#cap133", {opacity:0, visibility:"hidden"}, 329.360);
+    tl.set("#cap134", {opacity:1, visibility:"visible"}, 329.390); tl.set("#cap134", {opacity:0, visibility:"hidden"}, 331.647);
+    tl.set("#cap135", {opacity:1, visibility:"visible"}, 331.677); tl.set("#cap135", {opacity:0, visibility:"hidden"}, 335.077);
+    tl.set("#cap136", {opacity:1, visibility:"visible"}, 335.107); tl.set("#cap136", {opacity:0, visibility:"hidden"}, 336.315);
+    tl.set("#cap137", {opacity:1, visibility:"visible"}, 336.465); tl.set("#cap137", {opacity:0, visibility:"hidden"}, 337.505);
+    tl.set("#cap138", {opacity:1, visibility:"visible"}, 337.535); tl.set("#cap138", {opacity:0, visibility:"hidden"}, 339.344);
+    tl.set("#cap139", {opacity:1, visibility:"visible"}, 339.374); tl.set("#cap139", {opacity:0, visibility:"hidden"}, 342.175);
+    tl.set("#cap140", {opacity:1, visibility:"visible"}, 343.425); tl.set("#cap140", {opacity:0, visibility:"hidden"}, 346.672);
+    tl.set("#cap141", {opacity:1, visibility:"visible"}, 346.702); tl.set("#cap141", {opacity:0, visibility:"hidden"}, 348.630);
+    tl.set("#cap142", {opacity:1, visibility:"visible"}, 348.660); tl.set("#cap142", {opacity:0, visibility:"hidden"}, 351.215);
+    tl.set("#cap143", {opacity:1, visibility:"visible"}, 351.245); tl.set("#cap143", {opacity:0, visibility:"hidden"}, 352.990);
+    tl.set("#cap144", {opacity:1, visibility:"visible"}, 353.020); tl.set("#cap144", {opacity:0, visibility:"hidden"}, 355.290);
+    tl.set("#cap145", {opacity:1, visibility:"visible"}, 355.320); tl.set("#cap145", {opacity:0, visibility:"hidden"}, 358.359);
+    tl.set("#cap146", {opacity:1, visibility:"visible"}, 358.389); tl.set("#cap146", {opacity:0, visibility:"hidden"}, 361.895);
+    tl.set("#cap147", {opacity:1, visibility:"visible"}, 361.925); tl.set("#cap147", {opacity:0, visibility:"hidden"}, 363.650);
+    tl.set("#cap148", {opacity:1, visibility:"visible"}, 363.680); tl.set("#cap148", {opacity:0, visibility:"hidden"}, 366.012);
+    tl.set("#cap149", {opacity:1, visibility:"visible"}, 366.042); tl.set("#cap149", {opacity:0, visibility:"hidden"}, 367.160);
+    tl.set("#cap150", {opacity:1, visibility:"visible"}, 367.190); tl.set("#cap150", {opacity:0, visibility:"hidden"}, 369.330);
+    tl.set("#cap151", {opacity:1, visibility:"visible"}, 369.360); tl.set("#cap151", {opacity:0, visibility:"hidden"}, 370.875);
+    tl.set("#cap152", {opacity:1, visibility:"visible"}, 370.905); tl.set("#cap152", {opacity:0, visibility:"hidden"}, 372.610);
+    tl.set("#cap153", {opacity:1, visibility:"visible"}, 372.640); tl.set("#cap153", {opacity:0, visibility:"hidden"}, 375.980);
+    tl.set("#cap154", {opacity:1, visibility:"visible"}, 376.010); tl.set("#cap154", {opacity:0, visibility:"hidden"}, 377.765);
+    tl.set("#cap155", {opacity:1, visibility:"visible"}, 377.795); tl.set("#cap155", {opacity:0, visibility:"hidden"}, 381.187);
+    tl.set("#cap156", {opacity:1, visibility:"visible"}, 381.217); tl.set("#cap156", {opacity:0, visibility:"hidden"}, 382.400);
+    tl.set("#cap157", {opacity:1, visibility:"visible"}, 382.430); tl.set("#cap157", {opacity:0, visibility:"hidden"}, 386.055);
+    tl.set("#cap158", {opacity:1, visibility:"visible"}, 386.085); tl.set("#cap158", {opacity:0, visibility:"hidden"}, 388.775);
+    tl.set("#cap159", {opacity:1, visibility:"visible"}, 388.805); tl.set("#cap159", {opacity:0, visibility:"hidden"}, 391.665);
+    tl.set("#cap160", {opacity:1, visibility:"visible"}, 391.815); tl.set("#cap160", {opacity:0, visibility:"hidden"}, 392.855);
+    tl.set("#cap161", {opacity:1, visibility:"visible"}, 392.885); tl.set("#cap161", {opacity:0, visibility:"hidden"}, 396.170);
+    tl.set("#cap162", {opacity:1, visibility:"visible"}, 396.200); tl.set("#cap162", {opacity:0, visibility:"hidden"}, 397.755);
+    tl.set("#cap163", {opacity:1, visibility:"visible"}, 399.005); tl.set("#cap163", {opacity:0, visibility:"hidden"}, 401.695);
+    tl.set("#cap164", {opacity:1, visibility:"visible"}, 401.725); tl.set("#cap164", {opacity:0, visibility:"hidden"}, 404.620);
+    tl.set("#cap165", {opacity:1, visibility:"visible"}, 404.650); tl.set("#cap165", {opacity:0, visibility:"hidden"}, 406.890);
+    tl.set("#cap166", {opacity:1, visibility:"visible"}, 406.920); tl.set("#cap166", {opacity:0, visibility:"hidden"}, 409.543);
+    tl.set("#cap167", {opacity:1, visibility:"visible"}, 409.573); tl.set("#cap167", {opacity:0, visibility:"hidden"}, 412.895);
+    tl.set("#cap168", {opacity:1, visibility:"visible"}, 412.925); tl.set("#cap168", {opacity:0, visibility:"hidden"}, 416.385);
+    tl.set("#cap169", {opacity:1, visibility:"visible"}, 416.415); tl.set("#cap169", {opacity:0, visibility:"hidden"}, 418.595);
+    tl.set("#cap170", {opacity:1, visibility:"visible"}, 418.625); tl.set("#cap170", {opacity:0, visibility:"hidden"}, 420.493);
+    tl.set("#cap171", {opacity:1, visibility:"visible"}, 420.523); tl.set("#cap171", {opacity:0, visibility:"hidden"}, 423.295);
+    tl.set("#cap172", {opacity:1, visibility:"visible"}, 423.325); tl.set("#cap172", {opacity:0, visibility:"hidden"}, 426.170);
+    tl.set("#cap173", {opacity:1, visibility:"visible"}, 426.200); tl.set("#cap173", {opacity:0, visibility:"hidden"}, 428.470);
+    tl.set("#cap174", {opacity:1, visibility:"visible"}, 428.620); tl.set("#cap174", {opacity:0, visibility:"hidden"}, 429.660);
+    tl.set("#cap175", {opacity:1, visibility:"visible"}, 429.690); tl.set("#cap175", {opacity:0, visibility:"hidden"}, 431.702);
+    tl.set("#cap176", {opacity:1, visibility:"visible"}, 431.732); tl.set("#cap176", {opacity:0, visibility:"hidden"}, 434.125);
+    tl.set("#cap177", {opacity:1, visibility:"visible"}, 435.375); tl.set("#cap177", {opacity:0, visibility:"hidden"}, 437.075);
+    tl.set("#cap178", {opacity:1, visibility:"visible"}, 437.105); tl.set("#cap178", {opacity:0, visibility:"hidden"}, 440.070);
+    tl.set("#cap179", {opacity:1, visibility:"visible"}, 440.100); tl.set("#cap179", {opacity:0, visibility:"hidden"}, 442.076);
+    tl.set("#cap180", {opacity:1, visibility:"visible"}, 442.106); tl.set("#cap180", {opacity:0, visibility:"hidden"}, 444.264);
+    tl.set("#cap181", {opacity:1, visibility:"visible"}, 444.294); tl.set("#cap181", {opacity:0, visibility:"hidden"}, 445.445);
+    tl.set("#cap182", {opacity:1, visibility:"visible"}, 445.475); tl.set("#cap182", {opacity:0, visibility:"hidden"}, 447.585);
+    tl.set("#cap183", {opacity:1, visibility:"visible"}, 447.615); tl.set("#cap183", {opacity:0, visibility:"hidden"}, 449.849);
+    tl.set("#cap184", {opacity:1, visibility:"visible"}, 449.879); tl.set("#cap184", {opacity:0, visibility:"hidden"}, 451.467);
+    tl.set("#cap185", {opacity:1, visibility:"visible"}, 451.497); tl.set("#cap185", {opacity:0, visibility:"hidden"}, 454.375);
+    tl.set("#cap186", {opacity:1, visibility:"visible"}, 454.405); tl.set("#cap186", {opacity:0, visibility:"hidden"}, 457.390);
+    tl.set("#cap187", {opacity:1, visibility:"visible"}, 457.420); tl.set("#cap187", {opacity:0, visibility:"hidden"}, 460.486);
+    tl.set("#cap188", {opacity:1, visibility:"visible"}, 460.516); tl.set("#cap188", {opacity:0, visibility:"hidden"}, 463.463);
+    tl.set("#cap189", {opacity:1, visibility:"visible"}, 463.493); tl.set("#cap189", {opacity:0, visibility:"hidden"}, 465.450);
+    tl.set("#cap190", {opacity:1, visibility:"visible"}, 465.480); tl.set("#cap190", {opacity:0, visibility:"hidden"}, 468.511);
+    tl.set("#cap191", {opacity:1, visibility:"visible"}, 468.541); tl.set("#cap191", {opacity:0, visibility:"hidden"}, 469.705);
+    tl.set("#cap192", {opacity:1, visibility:"visible"}, 469.735); tl.set("#cap192", {opacity:0, visibility:"hidden"}, 471.807);
+    tl.set("#cap193", {opacity:1, visibility:"visible"}, 471.837); tl.set("#cap193", {opacity:0, visibility:"hidden"}, 474.875);
+    tl.set("#cap194", {opacity:1, visibility:"visible"}, 474.905); tl.set("#cap194", {opacity:0, visibility:"hidden"}, 476.570);
+    tl.set("#cap195", {opacity:1, visibility:"visible"}, 476.600); tl.set("#cap195", {opacity:0, visibility:"hidden"}, 479.230);
+    tl.set("#cap196", {opacity:1, visibility:"visible"}, 479.260); tl.set("#cap196", {opacity:0, visibility:"hidden"}, 481.008);
+    tl.set("#cap197", {opacity:1, visibility:"visible"}, 481.038); tl.set("#cap197", {opacity:0, visibility:"hidden"}, 483.255);
+    tl.set("#cap198", {opacity:1, visibility:"visible"}, 483.285); tl.set("#cap198", {opacity:0, visibility:"hidden"}, 485.995);
+    tl.set("#cap199", {opacity:1, visibility:"visible"}, 486.025); tl.set("#cap199", {opacity:0, visibility:"hidden"}, 488.050);
+    tl.set("#cap200", {opacity:1, visibility:"visible"}, 488.200); tl.set("#cap200", {opacity:0, visibility:"hidden"}, 489.240);
+    tl.set("#cap201", {opacity:1, visibility:"visible"}, 489.270); tl.set("#cap201", {opacity:0, visibility:"hidden"}, 491.855);
+    tl.set("#cap202", {opacity:1, visibility:"visible"}, 491.885); tl.set("#cap202", {opacity:0, visibility:"hidden"}, 494.725);
+    tl.set("#cap203", {opacity:1, visibility:"visible"}, 495.975); tl.set("#cap203", {opacity:0, visibility:"hidden"}, 497.940);
+    tl.set("#cap204", {opacity:1, visibility:"visible"}, 497.970); tl.set("#cap204", {opacity:0, visibility:"hidden"}, 500.298);
+    tl.set("#cap205", {opacity:1, visibility:"visible"}, 500.328); tl.set("#cap205", {opacity:0, visibility:"hidden"}, 502.190);
+    tl.set("#cap206", {opacity:1, visibility:"visible"}, 502.220); tl.set("#cap206", {opacity:0, visibility:"hidden"}, 504.525);
+    tl.set("#cap207", {opacity:1, visibility:"visible"}, 504.555); tl.set("#cap207", {opacity:0, visibility:"hidden"}, 506.055);
+    tl.set("#cap208", {opacity:1, visibility:"visible"}, 506.085); tl.set("#cap208", {opacity:0, visibility:"hidden"}, 508.330);
+    tl.set("#cap209", {opacity:1, visibility:"visible"}, 508.360); tl.set("#cap209", {opacity:0, visibility:"hidden"}, 510.188);
+    tl.set("#cap210", {opacity:1, visibility:"visible"}, 510.218); tl.set("#cap210", {opacity:0, visibility:"hidden"}, 513.905);
+    tl.set("#cap211", {opacity:1, visibility:"visible"}, 513.935); tl.set("#cap211", {opacity:0, visibility:"hidden"}, 515.340);
+    tl.set("#cap212", {opacity:1, visibility:"visible"}, 515.370); tl.set("#cap212", {opacity:0, visibility:"hidden"}, 516.590);
+    tl.set("#cap213", {opacity:1, visibility:"visible"}, 516.620); tl.set("#cap213", {opacity:0, visibility:"hidden"}, 519.700);
+    tl.set("#cap214", {opacity:1, visibility:"visible"}, 519.730); tl.set("#cap214", {opacity:0, visibility:"hidden"}, 522.355);
+    tl.set("#cap215", {opacity:1, visibility:"visible"}, 522.385); tl.set("#cap215", {opacity:0, visibility:"hidden"}, 525.065);
+    tl.set("#cap216", {opacity:1, visibility:"visible"}, 526.315); tl.set("#cap216", {opacity:0, visibility:"hidden"}, 529.222);
+    tl.set("#cap217", {opacity:1, visibility:"visible"}, 529.252); tl.set("#cap217", {opacity:0, visibility:"hidden"}, 530.570);
+    tl.set("#cap218", {opacity:1, visibility:"visible"}, 530.600); tl.set("#cap218", {opacity:0, visibility:"hidden"}, 533.611);
+    tl.set("#cap219", {opacity:1, visibility:"visible"}, 533.641); tl.set("#cap219", {opacity:0, visibility:"hidden"}, 535.335);
+    tl.set("#cap220", {opacity:1, visibility:"visible"}, 535.365); tl.set("#cap220", {opacity:0, visibility:"hidden"}, 537.294);
+    tl.set("#cap221", {opacity:1, visibility:"visible"}, 537.324); tl.set("#cap221", {opacity:0, visibility:"hidden"}, 539.875);
+    tl.set("#cap222", {opacity:1, visibility:"visible"}, 539.905); tl.set("#cap222", {opacity:0, visibility:"hidden"}, 542.285);
+    tl.set("#cap223", {opacity:1, visibility:"visible"}, 542.315); tl.set("#cap223", {opacity:0, visibility:"hidden"}, 544.699);
+    tl.set("#cap224", {opacity:1, visibility:"visible"}, 544.729); tl.set("#cap224", {opacity:0, visibility:"hidden"}, 546.145);
+    tl.set("#cap225", {opacity:1, visibility:"visible"}, 546.175); tl.set("#cap225", {opacity:0, visibility:"hidden"}, 549.329);
+    tl.set("#cap226", {opacity:1, visibility:"visible"}, 549.359); tl.set("#cap226", {opacity:0, visibility:"hidden"}, 551.165);
+    tl.set("#cap227", {opacity:1, visibility:"visible"}, 551.195); tl.set("#cap227", {opacity:0, visibility:"hidden"}, 553.720);
+    tl.set("#cap228", {opacity:1, visibility:"visible"}, 553.750); tl.set("#cap228", {opacity:0, visibility:"hidden"}, 556.224);
+    tl.set("#cap229", {opacity:1, visibility:"visible"}, 556.254); tl.set("#cap229", {opacity:0, visibility:"hidden"}, 557.575);
+    tl.set("#cap230", {opacity:1, visibility:"visible"}, 557.605); tl.set("#cap230", {opacity:0, visibility:"hidden"}, 560.465);
+    tl.set("#cap231", {opacity:1, visibility:"visible"}, 560.495); tl.set("#cap231", {opacity:0, visibility:"hidden"}, 561.850);
+    tl.set("#cap232", {opacity:1, visibility:"visible"}, 561.880); tl.set("#cap232", {opacity:0, visibility:"hidden"}, 564.167);
+    tl.set("#cap233", {opacity:1, visibility:"visible"}, 564.197); tl.set("#cap233", {opacity:0, visibility:"hidden"}, 567.095);
+    tl.set("#cap234", {opacity:1, visibility:"visible"}, 567.245); tl.set("#cap234", {opacity:0, visibility:"hidden"}, 568.285);
+    tl.set("#cap235", {opacity:1, visibility:"visible"}, 568.315); tl.set("#cap235", {opacity:0, visibility:"hidden"}, 569.968);
+    tl.set("#cap236", {opacity:1, visibility:"visible"}, 569.998); tl.set("#cap236", {opacity:0, visibility:"hidden"}, 572.490);
+    tl.set("#cap237", {opacity:1, visibility:"visible"}, 573.740); tl.set("#cap237", {opacity:0, visibility:"hidden"}, 575.305);
+    tl.set("#cap238", {opacity:1, visibility:"visible"}, 575.335); tl.set("#cap238", {opacity:0, visibility:"hidden"}, 577.655);
+    tl.set("#cap239", {opacity:1, visibility:"visible"}, 577.685); tl.set("#cap239", {opacity:0, visibility:"hidden"}, 579.280);
+    tl.set("#cap240", {opacity:1, visibility:"visible"}, 579.310); tl.set("#cap240", {opacity:0, visibility:"hidden"}, 582.445);
+    tl.set("#cap241", {opacity:1, visibility:"visible"}, 582.475); tl.set("#cap241", {opacity:0, visibility:"hidden"}, 584.185);
+    tl.set("#cap242", {opacity:1, visibility:"visible"}, 584.215); tl.set("#cap242", {opacity:0, visibility:"hidden"}, 586.970);
+    tl.set("#cap243", {opacity:1, visibility:"visible"}, 587.000); tl.set("#cap243", {opacity:0, visibility:"hidden"}, 590.113);
+    tl.set("#cap244", {opacity:1, visibility:"visible"}, 590.143); tl.set("#cap244", {opacity:0, visibility:"hidden"}, 592.080);
+    tl.set("#cap245", {opacity:1, visibility:"visible"}, 592.110); tl.set("#cap245", {opacity:0, visibility:"hidden"}, 594.164);
+    tl.set("#cap246", {opacity:1, visibility:"visible"}, 594.194); tl.set("#cap246", {opacity:0, visibility:"hidden"}, 595.715);
+    tl.set("#cap247", {opacity:1, visibility:"visible"}, 595.745); tl.set("#cap247", {opacity:0, visibility:"hidden"}, 597.010);
+    tl.set("#cap248", {opacity:1, visibility:"visible"}, 597.040); tl.set("#cap248", {opacity:0, visibility:"hidden"}, 598.570);
+    tl.set("#cap249", {opacity:1, visibility:"visible"}, 598.600); tl.set("#cap249", {opacity:0, visibility:"hidden"}, 600.800);
+    tl.set("#cap250", {opacity:1, visibility:"visible"}, 600.830); tl.set("#cap250", {opacity:0, visibility:"hidden"}, 602.855);
+    tl.set("#cap251", {opacity:1, visibility:"visible"}, 602.885); tl.set("#cap251", {opacity:0, visibility:"hidden"}, 606.004);
+    tl.set("#cap252", {opacity:1, visibility:"visible"}, 606.034); tl.set("#cap252", {opacity:0, visibility:"hidden"}, 608.185);
+    tl.set("#cap253", {opacity:1, visibility:"visible"}, 608.215); tl.set("#cap253", {opacity:0, visibility:"hidden"}, 610.176);
+    tl.set("#cap254", {opacity:1, visibility:"visible"}, 610.206); tl.set("#cap254", {opacity:0, visibility:"hidden"}, 612.385);
+    tl.set("#cap255", {opacity:1, visibility:"visible"}, 612.415); tl.set("#cap255", {opacity:0, visibility:"hidden"}, 613.985);
+    tl.set("#cap256", {opacity:1, visibility:"visible"}, 614.015); tl.set("#cap256", {opacity:0, visibility:"hidden"}, 616.953);
+    tl.set("#cap257", {opacity:1, visibility:"visible"}, 616.983); tl.set("#cap257", {opacity:0, visibility:"hidden"}, 619.140);
+    tl.set("#cap258", {opacity:1, visibility:"visible"}, 619.170); tl.set("#cap258", {opacity:0, visibility:"hidden"}, 621.320);
+    tl.set("#cap259", {opacity:1, visibility:"visible"}, 621.470); tl.set("#cap259", {opacity:0, visibility:"hidden"}, 622.510);
+    tl.set("#cap260", {opacity:1, visibility:"visible"}, 622.540); tl.set("#cap260", {opacity:0, visibility:"hidden"}, 625.139);
+    tl.set("#cap261", {opacity:1, visibility:"visible"}, 625.169); tl.set("#cap261", {opacity:0, visibility:"hidden"}, 626.765);
+    tl.set("#cap262", {opacity:1, visibility:"visible"}, 628.015); tl.set("#cap262", {opacity:0, visibility:"hidden"}, 629.370);
+    tl.set("#cap263", {opacity:1, visibility:"visible"}, 629.400); tl.set("#cap263", {opacity:0, visibility:"hidden"}, 631.856);
+    tl.set("#cap264", {opacity:1, visibility:"visible"}, 631.886); tl.set("#cap264", {opacity:0, visibility:"hidden"}, 635.100);
+    tl.set("#cap265", {opacity:1, visibility:"visible"}, 635.130); tl.set("#cap265", {opacity:0, visibility:"hidden"}, 637.842);
+    tl.set("#cap266", {opacity:1, visibility:"visible"}, 637.872); tl.set("#cap266", {opacity:0, visibility:"hidden"}, 640.600);
+    tl.set("#cap267", {opacity:1, visibility:"visible"}, 640.630); tl.set("#cap267", {opacity:0, visibility:"hidden"}, 642.033);
+    tl.set("#cap268", {opacity:1, visibility:"visible"}, 642.063); tl.set("#cap268", {opacity:0, visibility:"hidden"}, 645.220);
+    tl.set("#cap269", {opacity:1, visibility:"visible"}, 645.250); tl.set("#cap269", {opacity:0, visibility:"hidden"}, 647.495);
+    tl.set("#cap270", {opacity:1, visibility:"visible"}, 647.525); tl.set("#cap270", {opacity:0, visibility:"hidden"}, 650.900);
+    tl.set("#cap271", {opacity:1, visibility:"visible"}, 650.930); tl.set("#cap271", {opacity:0, visibility:"hidden"}, 654.269);
+    tl.set("#cap272", {opacity:1, visibility:"visible"}, 654.299); tl.set("#cap272", {opacity:0, visibility:"hidden"}, 656.145);
+    tl.set("#cap273", {opacity:1, visibility:"visible"}, 656.175); tl.set("#cap273", {opacity:0, visibility:"hidden"}, 659.100);
+    tl.set("#cap274", {opacity:1, visibility:"visible"}, 660.350); tl.set("#cap274", {opacity:0, visibility:"hidden"}, 663.830);
+    tl.set("#cap275", {opacity:1, visibility:"visible"}, 663.860); tl.set("#cap275", {opacity:0, visibility:"hidden"}, 666.040);
+    tl.set("#cap276", {opacity:1, visibility:"visible"}, 666.070); tl.set("#cap276", {opacity:0, visibility:"hidden"}, 667.817);
+    tl.set("#cap277", {opacity:1, visibility:"visible"}, 667.847); tl.set("#cap277", {opacity:0, visibility:"hidden"}, 670.325);
+    tl.set("#cap278", {opacity:1, visibility:"visible"}, 670.355); tl.set("#cap278", {opacity:0, visibility:"hidden"}, 671.520);
+    tl.set("#cap279", {opacity:1, visibility:"visible"}, 671.550); tl.set("#cap279", {opacity:0, visibility:"hidden"}, 674.503);
+    tl.set("#cap280", {opacity:1, visibility:"visible"}, 674.533); tl.set("#cap280", {opacity:0, visibility:"hidden"}, 675.675);
+    tl.set("#cap281", {opacity:1, visibility:"visible"}, 675.705); tl.set("#cap281", {opacity:0, visibility:"hidden"}, 676.695);
+    tl.set("#cap282", {opacity:1, visibility:"visible"}, 676.725); tl.set("#cap282", {opacity:0, visibility:"hidden"}, 679.575);
+    tl.set("#cap283", {opacity:1, visibility:"visible"}, 679.605); tl.set("#cap283", {opacity:0, visibility:"hidden"}, 680.865);
+    tl.set("#cap284", {opacity:1, visibility:"visible"}, 680.895); tl.set("#cap284", {opacity:0, visibility:"hidden"}, 683.460);
+    tl.set("#cap285", {opacity:1, visibility:"visible"}, 683.490); tl.set("#cap285", {opacity:0, visibility:"hidden"}, 684.765);
+    tl.set("#cap286", {opacity:1, visibility:"visible"}, 684.795); tl.set("#cap286", {opacity:0, visibility:"hidden"}, 686.738);
+    tl.set("#cap287", {opacity:1, visibility:"visible"}, 686.768); tl.set("#cap287", {opacity:0, visibility:"hidden"}, 688.575);
+    tl.set("#cap288", {opacity:1, visibility:"visible"}, 688.605); tl.set("#cap288", {opacity:0, visibility:"hidden"}, 689.765);
+    tl.set("#cap289", {opacity:1, visibility:"visible"}, 689.795); tl.set("#cap289", {opacity:0, visibility:"hidden"}, 692.897);
+    tl.set("#cap290", {opacity:1, visibility:"visible"}, 692.927); tl.set("#cap290", {opacity:0, visibility:"hidden"}, 694.000);
+    tl.set("#cap291", {opacity:1, visibility:"visible"}, 694.030); tl.set("#cap291", {opacity:0, visibility:"hidden"}, 695.405);
+    tl.set("#cap292", {opacity:1, visibility:"visible"}, 695.435); tl.set("#cap292", {opacity:0, visibility:"hidden"}, 697.901);
+    tl.set("#cap293", {opacity:1, visibility:"visible"}, 697.931); tl.set("#cap293", {opacity:0, visibility:"hidden"}, 699.415);
+    tl.set("#cap294", {opacity:1, visibility:"visible"}, 699.445); tl.set("#cap294", {opacity:0, visibility:"hidden"}, 700.795);
+    tl.set("#cap295", {opacity:1, visibility:"visible"}, 700.825); tl.set("#cap295", {opacity:0, visibility:"hidden"}, 702.701);
+    tl.set("#cap296", {opacity:1, visibility:"visible"}, 702.731); tl.set("#cap296", {opacity:0, visibility:"hidden"}, 704.780);
+    tl.set("#cap297", {opacity:1, visibility:"visible"}, 704.810); tl.set("#cap297", {opacity:0, visibility:"hidden"}, 706.135);
+    tl.set("#cap298", {opacity:1, visibility:"visible"}, 706.165); tl.set("#cap298", {opacity:0, visibility:"hidden"}, 708.765);
+    tl.set("#cap299", {opacity:1, visibility:"visible"}, 708.795); tl.set("#cap299", {opacity:0, visibility:"hidden"}, 710.680);
+    tl.set("#cap300", {opacity:1, visibility:"visible"}, 710.710); tl.set("#cap300", {opacity:0, visibility:"hidden"}, 713.385);
+    tl.set("#cap301", {opacity:1, visibility:"visible"}, 713.415); tl.set("#cap301", {opacity:0, visibility:"hidden"}, 715.165);
+    tl.set({}, {}, 715.945);
     window.__timelines["captions"] = tl;
   </script>
 </template>

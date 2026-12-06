@@ -1,0 +1,141 @@
+<template>
+  <style>
+@font-face { font-family: 'Pretendard'; font-weight: 800; src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 600; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
+
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Pretendard',sans-serif; color:#E8E6E1; word-break:keep-all; }
+.ln, .mono, .fi .fs, .gl .card .gt2 { font-variant-ligatures:none; font-feature-settings:'liga' 0, 'calt' 0; }
+#root * { box-sizing:border-box; }
+.stage { position:absolute; inset:0; }
+.hsec { position:absolute; left:104px; top:40px; font:600 28px 'Pretendard'; letter-spacing:0.02em; }
+.htitle { position:absolute; left:100px; top:82px; font:800 48px/60px 'Pretendard'; color:#F4F2EE; white-space:nowrap; }
+.prog { position:absolute; right:104px; top:54px; display:flex; gap:10px; }
+.prog i { width:18px; height:18px; border-radius:50%; border:2px solid #3A3F47; display:block; }
+.prog i.done { background:#4A505A; border-color:#4A505A; }
+.prog i.cur { background:var(--sec); border-color:var(--sec); }
+.steps { position:absolute; right:104px; top:92px; display:flex; gap:8px; }
+.steps span { font:600 24px 'Pretendard'; color:#8B929C; padding:6px 14px; border-radius:999px; border:1.5px solid #2C3139; }
+.el { position:absolute; }
+.win { background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+.win .bar { height:46px; display:flex; align-items:center; gap:8px; padding:0 18px; background:#14171B; border-bottom:1px solid #2A2E35; font:600 24px 'Pretendard'; color:#9AA3AE; }
+.win .bar i { width:12px; height:12px; border-radius:50%; background:#2F343C; display:inline-block; }
+.win .bar b { margin-left:10px; font-weight:600; }
+.win .body { padding:14px 0; }
+.ln { position:relative; height:38px; padding:0 24px 0 46px; font:500 26px/38px 'IBM Plex Mono','Pretendard',monospace; white-space:pre; color:#D3D0CA; }
+.ln .mk { position:absolute; inset:0; background:rgba(242,201,76,0.13); border-left:4px solid #F2C94C; }
+.ln .gt { position:absolute; left:18px; top:0; }
+.ln .tx { position:relative; }
+.ln.r .tx { color:#FF8A7E; } .ln.g .tx { color:#6FD9A3; } .ln.d .tx { color:#7D838C; }
+.ln.add { background:rgba(76,195,138,0.15); } .ln.add .gt { color:#4CC38A; } .ln.add .tx { color:#C4F1D8; }
+.ln .dm { position:absolute; inset:0; background:rgba(255,107,94,0.13); }
+.ln .dm .gt { color:#FF6B5E; }
+.ln .dm .st { position:absolute; left:46px; right:24px; top:19px; height:2px; background:#FF6B5E; opacity:0.75; }
+.big { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.big .bt { font-weight:800; color:#F4F2EE; line-height:1.3; letter-spacing:-0.01em; }
+.big .bs { margin-top:18px; font:600 28px 'Pretendard'; color:#9AA3AE; }
+.flow { display:flex; height:100%; }
+.flow.v { flex-direction:column; }
+.fi { flex:1; background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; padding:16px 22px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.fi .ft { font:800 32px 'Pretendard'; color:#F4F2EE; }
+.fi .fs { margin-top:8px; font:500 26px 'IBM Plex Mono','Pretendard',monospace; color:#8B929C; }
+.fa { flex:0 0 64px; display:flex; align-items:center; justify-content:center; font:600 36px 'Pretendard'; color:#8B929C; }
+.flow.v .fa { flex:0 0 40px; }
+.lesson { position:absolute; left:96px; top:168px; width:1728px; height:664px; border-radius:28px; background:#181B20; z-index:30;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.lesson .lk { font:600 26px 'Pretendard'; color:#6FD9A3; border:1.5px solid #4CC38A; border-radius:999px; padding:8px 24px; }
+.lesson .lt { margin-top:34px; max-width:1400px; font:800 58px/1.35 'Pretendard'; color:#F4F2EE; letter-spacing:-0.01em; }
+.lesson .lc { margin-top:30px; font:600 28px 'Pretendard'; color:#7D838C; }
+.shot { border-radius:18px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.45); background:#fff; }
+.shot img { display:block; width:100%; height:100%; object-fit:cover; }
+.shot .mask { position:absolute; background:#fff; }
+.box { background:#0D0F12; border:1px solid #2A2E35; border-radius:18px; padding:28px 34px; }
+.k { font:600 26px 'Pretendard'; color:#8B929C; margin-bottom:10px; }
+.t { font:800 40px/1.35 'Pretendard'; color:#F4F2EE; }
+.d { font:600 26px 'Pretendard'; color:#9AA3AE; margin-top:10px; }
+.n { font:800 120px/1 'Pretendard'; color:#F4F2EE; }
+.n span { font-size:44px; margin-left:8px; color:#9AA3AE; }
+.mono { font-family:'IBM Plex Mono','Pretendard',monospace !important; }
+.bad { color:#FF8A7E !important; } .ok { color:#6FD9A3 !important; } .warn { color:#F2C94C !important; } .dim { color:#7D838C !important; }
+.strike { text-decoration:line-through; text-decoration-color:#FF6B5E; color:#8E8A84 !important; }
+.chip { display:inline-block; font:600 26px 'Pretendard'; padding:10px 20px; border-radius:999px; border:1.5px solid #3A3F47; color:#C9CDD3; white-space:nowrap; }
+.chip.okc { border-color:#4CC38A; color:#6FD9A3; } .chip.bad { border-color:#FF6B5E; } .chip.warn { border-color:#F2C94C; color:#F2C94C; }
+.row { display:flex; align-items:center; gap:20px; }
+.arr { font:600 36px 'Pretendard'; color:#8B929C; }
+.post { font:700 30px 'Pretendard'; padding:14px 24px; border-radius:14px; background:#0D0F12; border:1px solid #2A2E35; }
+.post.ok { color:#6FD9A3; border-color:rgba(76,195,138,0.5); } .post.bad { color:#FF8A7E; border-color:rgba(255,107,94,0.5); } .post.dim { color:#7D838C; }
+.runs, .stuck { display:flex; flex-direction:column; gap:22px; height:100%; justify-content:center; }
+.sit, .fact, .rej, .count, .word { height:100%; display:flex; flex-direction:column; justify-content:center; }
+.f2 { display:flex; gap:16px; margin-top:22px; }
+.word .t { font-size:56px; }
+.clocks { display:flex; align-items:center; justify-content:center; gap:40px; height:100%; }
+.clk { width:520px; text-align:center; } .clk .n { font-size:96px; }
+.vs { font:800 72px 'Pretendard'; color:#F2C94C; }
+.wall { display:flex; gap:32px; height:100%; } .lane { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.menu { display:flex; flex-direction:column; gap:28px; height:100%; justify-content:center; }
+.mrow .t { font-size:36px; } .tag { margin-top:12px; font:600 28px 'Pretendard'; }
+.ov { display:flex; flex-direction:column; gap:26px; height:100%; justify-content:center; padding:0 10px; }
+.lane2 { display:flex; align-items:center; gap:20px; height:56px; }
+.lane2 .chip { width:130px; text-align:center; }
+.bar { display:flex; align-items:center; justify-content:center; height:44px; border-radius:10px; font:600 24px 'Pretendard'; color:#C9CDD3; }
+.bar.a { width:400px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.bar.b { width:400px; margin-left:220px; background:rgba(255,107,94,0.25); border:1.5px solid #FF6B5E; }
+.bar.wait { width:180px; margin-left:220px; border:1.5px dashed #5E6570; }
+.bar.c { width:400px; margin-left:-20px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.lane2 .bar.c { margin-left:0; }
+.res .t { font-size:34px; }
+.trk { position:absolute; }
+.trk .line { position:absolute; left:90px; right:90px; top:178px; height:3px; background:#2C3139; }
+.trk .node { position:absolute; top:146px; width:180px; margin-left:-90px; text-align:center; }
+.trk .node .c { width:64px; height:64px; margin:0 auto; border-radius:50%; background:#0D0F12; border:3px solid var(--g);
+  display:flex; align-items:center; justify-content:center; font:800 28px 'Pretendard'; color:#F4F2EE; }
+.trk .node .lb { margin-top:16px; font:600 28px/1.3 'Pretendard'; color:#C9CDD3; }
+.trk .grp { position:absolute; top:40px; height:70px; border:2px solid var(--g); border-bottom:none; border-radius:12px 12px 0 0;
+  text-align:center; font:800 28px 'Pretendard'; color:var(--g); padding-top:12px; }
+.gl { position:absolute; inset:0; }
+.gl .list { position:absolute; left:0; top:0; width:420px; display:flex; flex-direction:column; gap:6px; }
+.gl .list div { font:600 28px/52px 'Pretendard'; color:#8B929C; padding-left:18px; border-left:3px solid #2C3139; }
+.gl .card { position:absolute; left:470px; top:0; right:0; bottom:0; background:#0D0F12; border:1px solid #2A2E35; border-radius:20px;
+  padding:56px 64px; display:flex; flex-direction:column; justify-content:center; }
+.gl .card .gt1 { font:800 72px/1.15 'Pretendard'; color:#F4F2EE; }
+.gl .card .gt2 { margin-top:10px; font:500 28px 'IBM Plex Mono','Pretendard',monospace; color:#7D838C; }
+.gl .card .gt3 { margin-top:36px; font:600 36px/1.45 'Pretendard'; color:#D3D0CA; }
+.gl .card .gt4 { margin-top:30px; }
+</style>
+  <div id="root" data-composition-id="f8" data-width="1920" data-height="1080">
+    <div class="stage" id="f8-stage"><div class="hsec" style="color:#B38CFF">3구간 · 혼자 돌게 하기</div><div class="htitle">실패 8 · 두 실행이 겹쳤다</div><div class="prog" style="--sec:#B38CFF"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i></div><div class="steps" data-layout-ignore><span id="f8-st0">증상</span><span id="f8-st1">원인</span><span id="f8-st2">테스트</span><span id="f8-st3">수정</span><span id="f8-st4">교훈</span></div><div class="el win" id="f8-yaml" style="left:128px; top:200px; width:760px; height:570px;"><div class="bar" data-layout-ignore><i></i><i></i><i></i><b>.github/workflows/autopost.yml</b></div><div class="body"><div class="ln " id="f8-yaml-l0"><span class="mk"></span><span class="tx">on:</span></div><div class="ln " id="f8-yaml-l1"><span class="mk"></span><span class="tx">  schedule:</span></div><div class="ln " id="f8-yaml-l2"><span class="mk"></span><span class="tx">    - cron: "*/15 * * * *"</span></div><div class="ln " id="f8-yaml-l3"><span class="mk"></span><span class="tx">  workflow_dispatch:</span></div><div class="ln " id="f8-yaml-l4"><span class="mk"></span><span class="tx"> </span></div><div class="ln add" id="f8-yaml-l5"><span class="mk"></span><span class="gt">+</span><span class="tx"># 두 실행이 겹치면 같은 글을 두 번 올릴 수 있다.</span></div><div class="ln add" id="f8-yaml-l6"><span class="mk"></span><span class="gt">+</span><span class="tx">concurrency:</span></div><div class="ln add" id="f8-yaml-l7"><span class="mk"></span><span class="gt">+</span><span class="tx">  group: autopost</span></div><div class="ln add" id="f8-yaml-l8"><span class="mk"></span><span class="gt">+</span><span class="tx">  cancel-in-progress: false</span></div><div class="ln " id="f8-yaml-l9"><span class="mk"></span><span class="tx"> </span></div><div class="ln " id="f8-yaml-l10"><span class="mk"></span><span class="tx">jobs:</span></div><div class="ln " id="f8-yaml-l11"><span class="mk"></span><span class="tx">  post:</span></div><div class="ln " id="f8-yaml-l12"><span class="mk"></span><span class="tx">    runs-on: ubuntu-latest</span></div></div></div><div class="el" id="f8-ov" style="left:920px; top:200px; width:872px; height:600px;"><div class="ov"><div class="rv lane2" id="f8-ov-a"><span class="chip">실행 A</span><span class="bar a"></span></div><div class="rv lane2" id="f8-ov-b"><span class="chip">실행 B</span><span class="bar b"></span></div><div class="rv box res" id="f8-ov-r"><div class="k">둘 다 queue.json을 읽음</div><div class="t">first-post: 대기 → 둘 다 게시</div></div><div class="rv row" id="f8-ov-back"><span class="chip bad">실패 1의 재등장</span></div></div></div><div class="el" id="f8-ser" style="left:920px; top:200px; width:872px; height:600px;"><div class="ov"><div class="lane2"><span class="chip">실행 A</span><span class="bar a"></span></div><div class="lane2"><span class="chip">실행 B</span><span class="bar wait">기다림</span><span class="bar c"></span></div><div class="box res"><div class="k">B가 읽을 때는 이미</div><div class="t">first-post: posted → 건너뜀</div></div></div></div><div class="lesson" id="f8-lesson"><div class="lk">교훈</div><div class="lt">혼자 돌 때 안전한 코드도, 동시에 돌면 다시 위험해진다</div><div class="lc">실패 8 · 두 실행이 겹쳤다</div></div></div>
+  </div>
+  <script>
+    gsap.set(["#f8-yaml", "#f8-ov", "#f8-ov-a", "#f8-ov-b", "#f8-ov-r", "#f8-ov-back", "#f8-ser", "#f8-lesson"], {opacity:0, y:14});
+    gsap.set(["#f8-yaml-l0 .tx", "#f8-yaml-l1 .tx", "#f8-yaml-l2 .tx", "#f8-yaml-l3 .tx", "#f8-yaml-l4 .tx", "#f8-yaml-l5 .tx", "#f8-yaml-l6 .tx", "#f8-yaml-l7 .tx", "#f8-yaml-l8 .tx", "#f8-yaml-l9 .tx", "#f8-yaml-l10 .tx", "#f8-yaml-l11 .tx", "#f8-yaml-l12 .tx", "#f8-yaml-l0 .mk", "#f8-yaml-l1 .mk", "#f8-yaml-l2 .mk", "#f8-yaml-l3 .mk", "#f8-yaml-l4 .mk", "#f8-yaml-l5 .mk", "#f8-yaml-l5", "#f8-yaml-l6 .mk", "#f8-yaml-l6", "#f8-yaml-l7 .mk", "#f8-yaml-l7", "#f8-yaml-l8 .mk", "#f8-yaml-l8", "#f8-yaml-l9 .mk", "#f8-yaml-l10 .mk", "#f8-yaml-l11 .mk", "#f8-yaml-l12 .mk"], {opacity:0});
+    gsap.set("#f8-stage", {opacity:0});
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#f8-stage", {opacity:1, duration:0.35, ease:"power1.out"}, 0);
+    tl.to("#f8-stage", {opacity:0, duration:0.35, ease:"power1.in"}, 47.025);
+    tl.to("#f8-st0", {color:"#0F1114", backgroundColor:"#B38CFF", borderColor:"#B38CFF", duration:0.3}, 0.600);
+    tl.to("#f8-yaml", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 5.185);
+    tl.to(["#f8-yaml-l0 .tx", "#f8-yaml-l1 .tx", "#f8-yaml-l2 .tx", "#f8-yaml-l3 .tx", "#f8-yaml-l4 .tx", "#f8-yaml-l5 .tx", "#f8-yaml-l6 .tx", "#f8-yaml-l7 .tx", "#f8-yaml-l8 .tx", "#f8-yaml-l9 .tx", "#f8-yaml-l10 .tx", "#f8-yaml-l11 .tx", "#f8-yaml-l12 .tx"], {opacity:1, duration:0.25, stagger:0.035}, 5.305);
+    tl.to(["#f8-yaml-l2 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 6.685);
+    tl.to("#f8-ov", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 9.650);
+    tl.to("#f8-ov-a", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 10.050);
+    tl.to("#f8-ov-b", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 11.650);
+    tl.to("#f8-st0", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 14.190);
+    tl.to("#f8-st1", {color:"#0F1114", backgroundColor:"#B38CFF", borderColor:"#B38CFF", duration:0.3}, 14.190);
+    tl.to("#f8-ov-r", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 15.690);
+    tl.to("#f8-ov-back", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 21.260);
+    tl.to("#f8-st1", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 31.890);
+    tl.to("#f8-st2", {color:"#0F1114", backgroundColor:"#B38CFF", borderColor:"#B38CFF", duration:0.3}, 31.890);
+    tl.to("#f8-st2", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 36.165);
+    tl.to("#f8-st3", {color:"#0F1114", backgroundColor:"#B38CFF", borderColor:"#B38CFF", duration:0.3}, 36.165);
+    tl.to("#f8-yaml-l5", {opacity:1, duration:0.35, ease:"power2.out"}, 36.665);
+    tl.to("#f8-yaml-l6", {opacity:1, duration:0.35, ease:"power2.out"}, 36.885);
+    tl.to("#f8-yaml-l7", {opacity:1, duration:0.35, ease:"power2.out"}, 37.105);
+    tl.to("#f8-yaml-l8", {opacity:1, duration:0.35, ease:"power2.out"}, 37.325);
+    tl.to("#f8-ov", {opacity:0, duration:0.3, ease:'power2.in'}, 36.665);
+    tl.to("#f8-ser", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 38.565);
+    tl.to("#f8-st3", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 41.530);
+    tl.to("#f8-st4", {color:"#0F1114", backgroundColor:"#B38CFF", borderColor:"#B38CFF", duration:0.3}, 41.530);
+    tl.to(["#f8-yaml", "#f8-ov", "#f8-ser"], {opacity:0, duration:0.3, ease:'power2.in'}, 41.530);
+    tl.to("#f8-lesson", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 41.530);
+    window.__timelines["f8"] = tl;
+  </script>
+</template>

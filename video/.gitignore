@@ -6,3 +6,4 @@ renders/
 .waveform-cache/
 .hyperframes/cache/
 .hyperframes/preview/
+film/.cache/

@@ -1,0 +1,150 @@
+<template>
+  <style>
+@font-face { font-family: 'Pretendard'; font-weight: 800; src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 600; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
+
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Pretendard',sans-serif; color:#E8E6E1; word-break:keep-all; }
+.ln, .mono, .fi .fs, .gl .card .gt2 { font-variant-ligatures:none; font-feature-settings:'liga' 0, 'calt' 0; }
+#root * { box-sizing:border-box; }
+.stage { position:absolute; inset:0; }
+.hsec { position:absolute; left:104px; top:40px; font:600 28px 'Pretendard'; letter-spacing:0.02em; }
+.htitle { position:absolute; left:100px; top:82px; font:800 48px/60px 'Pretendard'; color:#F4F2EE; white-space:nowrap; }
+.prog { position:absolute; right:104px; top:54px; display:flex; gap:10px; }
+.prog i { width:18px; height:18px; border-radius:50%; border:2px solid #3A3F47; display:block; }
+.prog i.done { background:#4A505A; border-color:#4A505A; }
+.prog i.cur { background:var(--sec); border-color:var(--sec); }
+.steps { position:absolute; right:104px; top:92px; display:flex; gap:8px; }
+.steps span { font:600 24px 'Pretendard'; color:#8B929C; padding:6px 14px; border-radius:999px; border:1.5px solid #2C3139; }
+.el { position:absolute; }
+.win { background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+.win .bar { height:46px; display:flex; align-items:center; gap:8px; padding:0 18px; background:#14171B; border-bottom:1px solid #2A2E35; font:600 24px 'Pretendard'; color:#9AA3AE; }
+.win .bar i { width:12px; height:12px; border-radius:50%; background:#2F343C; display:inline-block; }
+.win .bar b { margin-left:10px; font-weight:600; }
+.win .body { padding:14px 0; }
+.ln { position:relative; height:38px; padding:0 24px 0 46px; font:500 26px/38px 'IBM Plex Mono','Pretendard',monospace; white-space:pre; color:#D3D0CA; }
+.ln .mk { position:absolute; inset:0; background:rgba(242,201,76,0.13); border-left:4px solid #F2C94C; }
+.ln .gt { position:absolute; left:18px; top:0; }
+.ln .tx { position:relative; }
+.ln.r .tx { color:#FF8A7E; } .ln.g .tx { color:#6FD9A3; } .ln.d .tx { color:#7D838C; }
+.ln.add { background:rgba(76,195,138,0.15); } .ln.add .gt { color:#4CC38A; } .ln.add .tx { color:#C4F1D8; }
+.ln .dm { position:absolute; inset:0; background:rgba(255,107,94,0.13); }
+.ln .dm .gt { color:#FF6B5E; }
+.ln .dm .st { position:absolute; left:46px; right:24px; top:19px; height:2px; background:#FF6B5E; opacity:0.75; }
+.big { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.big .bt { font-weight:800; color:#F4F2EE; line-height:1.3; letter-spacing:-0.01em; }
+.big .bs { margin-top:18px; font:600 28px 'Pretendard'; color:#9AA3AE; }
+.flow { display:flex; height:100%; }
+.flow.v { flex-direction:column; }
+.fi { flex:1; background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; padding:16px 22px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.fi .ft { font:800 32px 'Pretendard'; color:#F4F2EE; }
+.fi .fs { margin-top:8px; font:500 26px 'IBM Plex Mono','Pretendard',monospace; color:#8B929C; }
+.fa { flex:0 0 64px; display:flex; align-items:center; justify-content:center; font:600 36px 'Pretendard'; color:#8B929C; }
+.flow.v .fa { flex:0 0 40px; }
+.lesson { position:absolute; left:96px; top:168px; width:1728px; height:664px; border-radius:28px; background:#181B20; z-index:30;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.lesson .lk { font:600 26px 'Pretendard'; color:#6FD9A3; border:1.5px solid #4CC38A; border-radius:999px; padding:8px 24px; }
+.lesson .lt { margin-top:34px; max-width:1400px; font:800 58px/1.35 'Pretendard'; color:#F4F2EE; letter-spacing:-0.01em; }
+.lesson .lc { margin-top:30px; font:600 28px 'Pretendard'; color:#7D838C; }
+.shot { border-radius:18px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.45); background:#fff; }
+.shot img { display:block; width:100%; height:100%; object-fit:cover; }
+.shot .mask { position:absolute; background:#fff; }
+.box { background:#0D0F12; border:1px solid #2A2E35; border-radius:18px; padding:28px 34px; }
+.k { font:600 26px 'Pretendard'; color:#8B929C; margin-bottom:10px; }
+.t { font:800 40px/1.35 'Pretendard'; color:#F4F2EE; }
+.d { font:600 26px 'Pretendard'; color:#9AA3AE; margin-top:10px; }
+.n { font:800 120px/1 'Pretendard'; color:#F4F2EE; }
+.n span { font-size:44px; margin-left:8px; color:#9AA3AE; }
+.mono { font-family:'IBM Plex Mono','Pretendard',monospace !important; }
+.bad { color:#FF8A7E !important; } .ok { color:#6FD9A3 !important; } .warn { color:#F2C94C !important; } .dim { color:#7D838C !important; }
+.strike { text-decoration:line-through; text-decoration-color:#FF6B5E; color:#8E8A84 !important; }
+.chip { display:inline-block; font:600 26px 'Pretendard'; padding:10px 20px; border-radius:999px; border:1.5px solid #3A3F47; color:#C9CDD3; white-space:nowrap; }
+.chip.okc { border-color:#4CC38A; color:#6FD9A3; } .chip.bad { border-color:#FF6B5E; } .chip.warn { border-color:#F2C94C; color:#F2C94C; }
+.row { display:flex; align-items:center; gap:20px; }
+.arr { font:600 36px 'Pretendard'; color:#8B929C; }
+.post { font:700 30px 'Pretendard'; padding:14px 24px; border-radius:14px; background:#0D0F12; border:1px solid #2A2E35; }
+.post.ok { color:#6FD9A3; border-color:rgba(76,195,138,0.5); } .post.bad { color:#FF8A7E; border-color:rgba(255,107,94,0.5); } .post.dim { color:#7D838C; }
+.runs, .stuck { display:flex; flex-direction:column; gap:22px; height:100%; justify-content:center; }
+.sit, .fact, .rej, .count, .word { height:100%; display:flex; flex-direction:column; justify-content:center; }
+.f2 { display:flex; gap:16px; margin-top:22px; }
+.word .t { font-size:56px; }
+.clocks { display:flex; align-items:center; justify-content:center; gap:40px; height:100%; }
+.clk { width:520px; text-align:center; } .clk .n { font-size:96px; }
+.vs { font:800 72px 'Pretendard'; color:#F2C94C; }
+.wall { display:flex; gap:32px; height:100%; } .lane { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.menu { display:flex; flex-direction:column; gap:28px; height:100%; justify-content:center; }
+.mrow .t { font-size:36px; } .tag { margin-top:12px; font:600 28px 'Pretendard'; }
+.ov { display:flex; flex-direction:column; gap:26px; height:100%; justify-content:center; padding:0 10px; }
+.lane2 { display:flex; align-items:center; gap:20px; height:56px; }
+.lane2 .chip { width:130px; text-align:center; }
+.bar { display:flex; align-items:center; justify-content:center; height:44px; border-radius:10px; font:600 24px 'Pretendard'; color:#C9CDD3; }
+.bar.a { width:400px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.bar.b { width:400px; margin-left:220px; background:rgba(255,107,94,0.25); border:1.5px solid #FF6B5E; }
+.bar.wait { width:180px; margin-left:220px; border:1.5px dashed #5E6570; }
+.bar.c { width:400px; margin-left:-20px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.lane2 .bar.c { margin-left:0; }
+.res .t { font-size:34px; }
+.trk { position:absolute; }
+.trk .line { position:absolute; left:90px; right:90px; top:178px; height:3px; background:#2C3139; }
+.trk .node { position:absolute; top:146px; width:180px; margin-left:-90px; text-align:center; }
+.trk .node .c { width:64px; height:64px; margin:0 auto; border-radius:50%; background:#0D0F12; border:3px solid var(--g);
+  display:flex; align-items:center; justify-content:center; font:800 28px 'Pretendard'; color:#F4F2EE; }
+.trk .node .lb { margin-top:16px; font:600 28px/1.3 'Pretendard'; color:#C9CDD3; }
+.trk .grp { position:absolute; top:40px; height:70px; border:2px solid var(--g); border-bottom:none; border-radius:12px 12px 0 0;
+  text-align:center; font:800 28px 'Pretendard'; color:var(--g); padding-top:12px; }
+.gl { position:absolute; inset:0; }
+.gl .list { position:absolute; left:0; top:0; width:420px; display:flex; flex-direction:column; gap:6px; }
+.gl .list div { font:600 28px/52px 'Pretendard'; color:#8B929C; padding-left:18px; border-left:3px solid #2C3139; }
+.gl .card { position:absolute; left:470px; top:0; right:0; bottom:0; background:#0D0F12; border:1px solid #2A2E35; border-radius:20px;
+  padding:56px 64px; display:flex; flex-direction:column; justify-content:center; }
+.gl .card .gt1 { font:800 72px/1.15 'Pretendard'; color:#F4F2EE; }
+.gl .card .gt2 { margin-top:10px; font:500 28px 'IBM Plex Mono','Pretendard',monospace; color:#7D838C; }
+.gl .card .gt3 { margin-top:36px; font:600 36px/1.45 'Pretendard'; color:#D3D0CA; }
+.gl .card .gt4 { margin-top:30px; }
+</style>
+  <div id="root" data-composition-id="f3" data-width="1920" data-height="1080">
+    <div class="stage" id="f3-stage"><div class="hsec" style="color:#6CB4FF">1구간 · 테스트 안에서</div><div class="htitle">실패 3 · 글 하나 때문에 큐 전체가 멈췄다</div><div class="prog" style="--sec:#6CB4FF"><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="steps" data-layout-ignore><span id="f3-st0">증상</span><span id="f3-st1">원인</span><span id="f3-st2">테스트</span><span id="f3-st3">수정</span><span id="f3-st4">교훈</span></div><div class="el win" id="f3-val" style="left:128px; top:200px; width:1664px; height:532px;"><div class="bar" data-layout-ignore><i></i><i></i><i></i><b>src/autopost/validation.py</b></div><div class="body"><div class="ln " id="f3-val-l0"><span class="mk"></span><span class="tx">CAPTION_LIMIT = 2200</span></div><div class="ln " id="f3-val-l1"><span class="mk"></span><span class="tx">HASHTAG_LIMIT = 30</span></div><div class="ln " id="f3-val-l2"><span class="mk"></span><span class="tx"> </span></div><div class="ln " id="f3-val-l3"><span class="mk"></span><span class="tx">def problems(post):</span></div><div class="ln " id="f3-val-l4"><span class="mk"></span><span class="tx">    """큐 항목이 인스타그램에 보낼 수 없는 이유 목록."""</span></div><div class="ln " id="f3-val-l5"><span class="mk"></span><span class="tx">    if not post.get("image_url"):</span></div><div class="ln " id="f3-val-l6"><span class="mk"></span><span class="tx">        found.append("이미지 URL이 없음")</span></div><div class="ln " id="f3-val-l7"><span class="mk"></span><span class="tx">    if len(caption) &gt; CAPTION_LIMIT: …</span></div><div class="ln " id="f3-val-l8"><span class="mk"></span><span class="tx">    if len(hashtags) &gt; HASHTAG_LIMIT: …</span></div><div class="ln " id="f3-val-l9"><span class="mk"></span><span class="tx">    if scheduled_at.tzinfo is None:</span></div><div class="ln " id="f3-val-l10"><span class="mk"></span><span class="tx">        found.append("예약 시각에 시간대가 없음")</span></div><div class="ln " id="f3-val-l11"><span class="mk"></span><span class="tx">    return found</span></div></div></div><div class="el win" id="f3-red" style="left:128px; top:200px; width:1664px; height:418px;"><div class="bar" data-layout-ignore><i></i><i></i><i></i><b>pytest</b></div><div class="body"><div class="ln " id="f3-red-l0"><span class="mk"></span><span class="tx">tests/test_run_due.py .....F                                             [ 50%]</span></div><div class="ln " id="f3-red-l1"><span class="mk"></span><span class="tx">    def test_invalid_post_is_marked_failed_without_calling_instagram(tmp_path):</span></div><div class="ln " id="f3-red-l2"><span class="mk"></span><span class="tx">            {"id": "no-tz", …, "scheduled_at": "…T11:00"},</span></div><div class="ln " id="f3-red-l3"><span class="mk"></span><span class="tx">            {"id": "ok",    …, "scheduled_at": "…T11:00:00+00:00"},</span></div><div class="ln " id="f3-red-l4"><span class="mk"></span><span class="tx">&gt;       run_due(queue, publisher, NOW)</span></div><div class="ln " id="f3-red-l5"><span class="mk"></span><span class="tx">&gt;           if datetime.fromisoformat(post["scheduled_at"]) &lt;= now:</span></div><div class="ln r" id="f3-red-l6"><span class="mk"></span><span class="tx">E           TypeError: can't compare offset-naive and offset-aware datetimes</span></div><div class="ln " id="f3-red-l7"><span class="mk"></span><span class="tx">src/autopost/scheduler.py:12: TypeError</span></div><div class="ln r" id="f3-red-l8"><span class="mk"></span><span class="tx">========================= 1 failed, 11 passed in 0.04s =========================</span></div></div></div><div class="el" id="f3-clocks" style="left:128px; top:200px; width:1664px; height:300px;"><div class="clocks"><div class="box clk"><div class="k">서울</div><div class="n mono">20:00</div><div class="d mono">+09:00</div></div><div class="vs">?</div><div class="box clk"><div class="k">서버 (UTC)</div><div class="n mono">20:00</div><div class="d mono">+00:00</div></div></div></div><div class="el" id="f3-stuck" style="left:128px; top:540px; width:1664px; height:250px;"><div class="stuck"><div class="row"><span class="chip">no-tz</span><span class="post bad">TypeError · 예외가 터짐</span></div><div class="row"><span class="chip">ok</span><span class="post dim">정상 글 · 올라가지 못함</span></div></div></div><div class="el win" id="f3-fix" style="left:128px; top:200px; width:1664px; height:380px;"><div class="bar" data-layout-ignore><i></i><i></i><i></i><b>src/autopost/scheduler.py</b></div><div class="body"><div class="ln " id="f3-fix-l0"><span class="mk"></span><span class="tx">        if post.get("status") in ("posted", "failed"):</span></div><div class="ln " id="f3-fix-l1"><span class="mk"></span><span class="tx">            continue</span></div><div class="ln add" id="f3-fix-l2"><span class="mk"></span><span class="gt">+</span><span class="tx">        found = problems(post)</span></div><div class="ln add" id="f3-fix-l3"><span class="mk"></span><span class="gt">+</span><span class="tx">        if found:</span></div><div class="ln add" id="f3-fix-l4"><span class="mk"></span><span class="gt">+</span><span class="tx">            post["status"] = "failed"</span></div><div class="ln add" id="f3-fix-l5"><span class="mk"></span><span class="gt">+</span><span class="tx">            post["error"] = "; ".join(found)</span></div><div class="ln add" id="f3-fix-l6"><span class="mk"></span><span class="gt">+</span><span class="tx">            continue</span></div><div class="ln " id="f3-fix-l7"><span class="mk"></span><span class="tx">        if datetime.fromisoformat(post["scheduled_at"]) &lt;= now:</span></div></div></div><div class="lesson" id="f3-lesson"><div class="lk">교훈</div><div class="lt">시간대 없는 시각은 시각이 아니다.<br>나쁜 데이터 하나가 전체를 멈추게 두지 않는다</div><div class="lc">실패 3 · 글 하나 때문에 큐 전체가 멈췄다</div></div></div>
+  </div>
+  <script>
+    gsap.set(["#f3-val", "#f3-red", "#f3-clocks", "#f3-stuck", "#f3-fix", "#f3-lesson"], {opacity:0, y:14});
+    gsap.set(["#f3-val-l0 .tx", "#f3-val-l1 .tx", "#f3-val-l2 .tx", "#f3-val-l3 .tx", "#f3-val-l4 .tx", "#f3-val-l5 .tx", "#f3-val-l6 .tx", "#f3-val-l7 .tx", "#f3-val-l8 .tx", "#f3-val-l9 .tx", "#f3-val-l10 .tx", "#f3-val-l11 .tx", "#f3-val-l0 .mk", "#f3-val-l1 .mk", "#f3-val-l2 .mk", "#f3-val-l3 .mk", "#f3-val-l4 .mk", "#f3-val-l5 .mk", "#f3-val-l6 .mk", "#f3-val-l7 .mk", "#f3-val-l8 .mk", "#f3-val-l9 .mk", "#f3-val-l10 .mk", "#f3-val-l11 .mk", "#f3-red-l0 .tx", "#f3-red-l1 .tx", "#f3-red-l2 .tx", "#f3-red-l3 .tx", "#f3-red-l4 .tx", "#f3-red-l5 .tx", "#f3-red-l6 .tx", "#f3-red-l7 .tx", "#f3-red-l8 .tx", "#f3-red-l0 .mk", "#f3-red-l1 .mk", "#f3-red-l2 .mk", "#f3-red-l3 .mk", "#f3-red-l4 .mk", "#f3-red-l5 .mk", "#f3-red-l6 .mk", "#f3-red-l7 .mk", "#f3-red-l8 .mk", "#f3-fix-l0 .tx", "#f3-fix-l1 .tx", "#f3-fix-l2 .tx", "#f3-fix-l3 .tx", "#f3-fix-l4 .tx", "#f3-fix-l5 .tx", "#f3-fix-l6 .tx", "#f3-fix-l7 .tx", "#f3-fix-l0 .mk", "#f3-fix-l1 .mk", "#f3-fix-l2 .mk", "#f3-fix-l2", "#f3-fix-l3 .mk", "#f3-fix-l3", "#f3-fix-l4 .mk", "#f3-fix-l4", "#f3-fix-l5 .mk", "#f3-fix-l5", "#f3-fix-l6 .mk", "#f3-fix-l6", "#f3-fix-l7 .mk"], {opacity:0});
+    gsap.set("#f3-stage", {opacity:0});
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#f3-stage", {opacity:1, duration:0.35, ease:"power1.out"}, 0);
+    tl.to("#f3-stage", {opacity:0, duration:0.35, ease:"power1.in"}, 61.415);
+    tl.to("#f3-st0", {color:"#0F1114", backgroundColor:"#6CB4FF", borderColor:"#6CB4FF", duration:0.3}, 0.600);
+    tl.to("#f3-val", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 5.335);
+    tl.to(["#f3-val-l0 .tx", "#f3-val-l1 .tx", "#f3-val-l2 .tx", "#f3-val-l3 .tx", "#f3-val-l4 .tx", "#f3-val-l5 .tx", "#f3-val-l6 .tx", "#f3-val-l7 .tx", "#f3-val-l8 .tx", "#f3-val-l9 .tx", "#f3-val-l10 .tx", "#f3-val-l11 .tx"], {opacity:1, duration:0.25, stagger:0.035}, 5.455);
+    tl.to(["#f3-val-l0 .mk", "#f3-val-l1 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 10.365);
+    tl.to(["#f3-val-l0 .mk", "#f3-val-l1 .mk"], {opacity:0, duration:0.25}, 13.465);
+    tl.to(["#f3-val-l9 .mk", "#f3-val-l10 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 13.465);
+    tl.to("#f3-val", {opacity:0, duration:0.3, ease:'power2.in'}, 16.615);
+    tl.to("#f3-red", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 16.915);
+    tl.to(["#f3-red-l0 .tx", "#f3-red-l1 .tx", "#f3-red-l2 .tx", "#f3-red-l3 .tx", "#f3-red-l4 .tx", "#f3-red-l5 .tx", "#f3-red-l6 .tx", "#f3-red-l7 .tx", "#f3-red-l8 .tx"], {opacity:1, duration:0.25, stagger:0.035}, 17.035);
+    tl.to(["#f3-red-l6 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 20.555);
+    tl.to("#f3-st0", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 29.180);
+    tl.to("#f3-st1", {color:"#0F1114", backgroundColor:"#6CB4FF", borderColor:"#6CB4FF", duration:0.3}, 29.180);
+    tl.to(["#f3-red-l6 .mk"], {opacity:0, duration:0.25}, 29.580);
+    tl.to(["#f3-red-l2 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 29.580);
+    tl.to("#f3-red", {opacity:0, duration:0.3, ease:'power2.in'}, 32.505);
+    tl.to("#f3-clocks", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 32.805);
+    tl.to("#f3-stuck", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 38.765);
+    tl.to("#f3-st1", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 43.520);
+    tl.to("#f3-st2", {color:"#0F1114", backgroundColor:"#6CB4FF", borderColor:"#6CB4FF", duration:0.3}, 43.520);
+    tl.to("#f3-st2", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 48.180);
+    tl.to("#f3-st3", {color:"#0F1114", backgroundColor:"#6CB4FF", borderColor:"#6CB4FF", duration:0.3}, 48.180);
+    tl.to("#f3-clocks", {opacity:0, duration:0.3, ease:'power2.in'}, 48.180);
+    tl.to("#f3-stuck", {opacity:0, duration:0.3, ease:'power2.in'}, 48.180);
+    tl.to("#f3-fix", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 48.480);
+    tl.to(["#f3-fix-l0 .tx", "#f3-fix-l1 .tx", "#f3-fix-l2 .tx", "#f3-fix-l3 .tx", "#f3-fix-l4 .tx", "#f3-fix-l5 .tx", "#f3-fix-l6 .tx", "#f3-fix-l7 .tx"], {opacity:1, duration:0.25, stagger:0.035}, 48.600);
+    tl.to("#f3-fix-l2", {opacity:1, duration:0.35, ease:"power2.out"}, 49.780);
+    tl.to("#f3-fix-l3", {opacity:1, duration:0.35, ease:"power2.out"}, 50.000);
+    tl.to("#f3-fix-l4", {opacity:1, duration:0.35, ease:"power2.out"}, 50.220);
+    tl.to("#f3-fix-l5", {opacity:1, duration:0.35, ease:"power2.out"}, 50.440);
+    tl.to("#f3-fix-l6", {opacity:1, duration:0.35, ease:"power2.out"}, 50.660);
+    tl.to("#f3-st3", {color:"#C9CDD3", backgroundColor:"rgba(0,0,0,0)", borderColor:"#5E6570", duration:0.3}, 54.300);
+    tl.to("#f3-st4", {color:"#0F1114", backgroundColor:"#6CB4FF", borderColor:"#6CB4FF", duration:0.3}, 54.300);
+    tl.to(["#f3-val", "#f3-red", "#f3-clocks", "#f3-stuck", "#f3-fix"], {opacity:0, duration:0.3, ease:'power2.in'}, 54.300);
+    tl.to("#f3-lesson", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 54.300);
+    window.__timelines["f3"] = tl;
+  </script>
+</template>

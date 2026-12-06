@@ -1,0 +1,125 @@
+<template>
+  <style>
+@font-face { font-family: 'Pretendard'; font-weight: 800; src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 600; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
+
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Pretendard',sans-serif; color:#E8E6E1; word-break:keep-all; }
+.ln, .mono, .fi .fs, .gl .card .gt2 { font-variant-ligatures:none; font-feature-settings:'liga' 0, 'calt' 0; }
+#root * { box-sizing:border-box; }
+.stage { position:absolute; inset:0; }
+.hsec { position:absolute; left:104px; top:40px; font:600 28px 'Pretendard'; letter-spacing:0.02em; }
+.htitle { position:absolute; left:100px; top:82px; font:800 48px/60px 'Pretendard'; color:#F4F2EE; white-space:nowrap; }
+.prog { position:absolute; right:104px; top:54px; display:flex; gap:10px; }
+.prog i { width:18px; height:18px; border-radius:50%; border:2px solid #3A3F47; display:block; }
+.prog i.done { background:#4A505A; border-color:#4A505A; }
+.prog i.cur { background:var(--sec); border-color:var(--sec); }
+.steps { position:absolute; right:104px; top:92px; display:flex; gap:8px; }
+.steps span { font:600 24px 'Pretendard'; color:#8B929C; padding:6px 14px; border-radius:999px; border:1.5px solid #2C3139; }
+.el { position:absolute; }
+.win { background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+.win .bar { height:46px; display:flex; align-items:center; gap:8px; padding:0 18px; background:#14171B; border-bottom:1px solid #2A2E35; font:600 24px 'Pretendard'; color:#9AA3AE; }
+.win .bar i { width:12px; height:12px; border-radius:50%; background:#2F343C; display:inline-block; }
+.win .bar b { margin-left:10px; font-weight:600; }
+.win .body { padding:14px 0; }
+.ln { position:relative; height:38px; padding:0 24px 0 46px; font:500 26px/38px 'IBM Plex Mono','Pretendard',monospace; white-space:pre; color:#D3D0CA; }
+.ln .mk { position:absolute; inset:0; background:rgba(242,201,76,0.13); border-left:4px solid #F2C94C; }
+.ln .gt { position:absolute; left:18px; top:0; }
+.ln .tx { position:relative; }
+.ln.r .tx { color:#FF8A7E; } .ln.g .tx { color:#6FD9A3; } .ln.d .tx { color:#7D838C; }
+.ln.add { background:rgba(76,195,138,0.15); } .ln.add .gt { color:#4CC38A; } .ln.add .tx { color:#C4F1D8; }
+.ln .dm { position:absolute; inset:0; background:rgba(255,107,94,0.13); }
+.ln .dm .gt { color:#FF6B5E; }
+.ln .dm .st { position:absolute; left:46px; right:24px; top:19px; height:2px; background:#FF6B5E; opacity:0.75; }
+.big { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.big .bt { font-weight:800; color:#F4F2EE; line-height:1.3; letter-spacing:-0.01em; }
+.big .bs { margin-top:18px; font:600 28px 'Pretendard'; color:#9AA3AE; }
+.flow { display:flex; height:100%; }
+.flow.v { flex-direction:column; }
+.fi { flex:1; background:#0D0F12; border:1px solid #2A2E35; border-radius:16px; padding:16px 22px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.fi .ft { font:800 32px 'Pretendard'; color:#F4F2EE; }
+.fi .fs { margin-top:8px; font:500 26px 'IBM Plex Mono','Pretendard',monospace; color:#8B929C; }
+.fa { flex:0 0 64px; display:flex; align-items:center; justify-content:center; font:600 36px 'Pretendard'; color:#8B929C; }
+.flow.v .fa { flex:0 0 40px; }
+.lesson { position:absolute; left:96px; top:168px; width:1728px; height:664px; border-radius:28px; background:#181B20; z-index:30;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.lesson .lk { font:600 26px 'Pretendard'; color:#6FD9A3; border:1.5px solid #4CC38A; border-radius:999px; padding:8px 24px; }
+.lesson .lt { margin-top:34px; max-width:1400px; font:800 58px/1.35 'Pretendard'; color:#F4F2EE; letter-spacing:-0.01em; }
+.lesson .lc { margin-top:30px; font:600 28px 'Pretendard'; color:#7D838C; }
+.shot { border-radius:18px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.45); background:#fff; }
+.shot img { display:block; width:100%; height:100%; object-fit:cover; }
+.shot .mask { position:absolute; background:#fff; }
+.box { background:#0D0F12; border:1px solid #2A2E35; border-radius:18px; padding:28px 34px; }
+.k { font:600 26px 'Pretendard'; color:#8B929C; margin-bottom:10px; }
+.t { font:800 40px/1.35 'Pretendard'; color:#F4F2EE; }
+.d { font:600 26px 'Pretendard'; color:#9AA3AE; margin-top:10px; }
+.n { font:800 120px/1 'Pretendard'; color:#F4F2EE; }
+.n span { font-size:44px; margin-left:8px; color:#9AA3AE; }
+.mono { font-family:'IBM Plex Mono','Pretendard',monospace !important; }
+.bad { color:#FF8A7E !important; } .ok { color:#6FD9A3 !important; } .warn { color:#F2C94C !important; } .dim { color:#7D838C !important; }
+.strike { text-decoration:line-through; text-decoration-color:#FF6B5E; color:#8E8A84 !important; }
+.chip { display:inline-block; font:600 26px 'Pretendard'; padding:10px 20px; border-radius:999px; border:1.5px solid #3A3F47; color:#C9CDD3; white-space:nowrap; }
+.chip.okc { border-color:#4CC38A; color:#6FD9A3; } .chip.bad { border-color:#FF6B5E; } .chip.warn { border-color:#F2C94C; color:#F2C94C; }
+.row { display:flex; align-items:center; gap:20px; }
+.arr { font:600 36px 'Pretendard'; color:#8B929C; }
+.post { font:700 30px 'Pretendard'; padding:14px 24px; border-radius:14px; background:#0D0F12; border:1px solid #2A2E35; }
+.post.ok { color:#6FD9A3; border-color:rgba(76,195,138,0.5); } .post.bad { color:#FF8A7E; border-color:rgba(255,107,94,0.5); } .post.dim { color:#7D838C; }
+.runs, .stuck { display:flex; flex-direction:column; gap:22px; height:100%; justify-content:center; }
+.sit, .fact, .rej, .count, .word { height:100%; display:flex; flex-direction:column; justify-content:center; }
+.f2 { display:flex; gap:16px; margin-top:22px; }
+.word .t { font-size:56px; }
+.clocks { display:flex; align-items:center; justify-content:center; gap:40px; height:100%; }
+.clk { width:520px; text-align:center; } .clk .n { font-size:96px; }
+.vs { font:800 72px 'Pretendard'; color:#F2C94C; }
+.wall { display:flex; gap:32px; height:100%; } .lane { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.menu { display:flex; flex-direction:column; gap:28px; height:100%; justify-content:center; }
+.mrow .t { font-size:36px; } .tag { margin-top:12px; font:600 28px 'Pretendard'; }
+.ov { display:flex; flex-direction:column; gap:26px; height:100%; justify-content:center; padding:0 10px; }
+.lane2 { display:flex; align-items:center; gap:20px; height:56px; }
+.lane2 .chip { width:130px; text-align:center; }
+.bar { display:flex; align-items:center; justify-content:center; height:44px; border-radius:10px; font:600 24px 'Pretendard'; color:#C9CDD3; }
+.bar.a { width:400px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.bar.b { width:400px; margin-left:220px; background:rgba(255,107,94,0.25); border:1.5px solid #FF6B5E; }
+.bar.wait { width:180px; margin-left:220px; border:1.5px dashed #5E6570; }
+.bar.c { width:400px; margin-left:-20px; background:rgba(108,180,255,0.30); border:1.5px solid #6CB4FF; }
+.lane2 .bar.c { margin-left:0; }
+.res .t { font-size:34px; }
+.trk { position:absolute; }
+.trk .line { position:absolute; left:90px; right:90px; top:178px; height:3px; background:#2C3139; }
+.trk .node { position:absolute; top:146px; width:180px; margin-left:-90px; text-align:center; }
+.trk .node .c { width:64px; height:64px; margin:0 auto; border-radius:50%; background:#0D0F12; border:3px solid var(--g);
+  display:flex; align-items:center; justify-content:center; font:800 28px 'Pretendard'; color:#F4F2EE; }
+.trk .node .lb { margin-top:16px; font:600 28px/1.3 'Pretendard'; color:#C9CDD3; }
+.trk .grp { position:absolute; top:40px; height:70px; border:2px solid var(--g); border-bottom:none; border-radius:12px 12px 0 0;
+  text-align:center; font:800 28px 'Pretendard'; color:var(--g); padding-top:12px; }
+.gl { position:absolute; inset:0; }
+.gl .list { position:absolute; left:0; top:0; width:420px; display:flex; flex-direction:column; gap:6px; }
+.gl .list div { font:600 28px/52px 'Pretendard'; color:#8B929C; padding-left:18px; border-left:3px solid #2C3139; }
+.gl .card { position:absolute; left:470px; top:0; right:0; bottom:0; background:#0D0F12; border:1px solid #2A2E35; border-radius:20px;
+  padding:56px 64px; display:flex; flex-direction:column; justify-content:center; }
+.gl .card .gt1 { font:800 72px/1.15 'Pretendard'; color:#F4F2EE; }
+.gl .card .gt2 { margin-top:10px; font:500 28px 'IBM Plex Mono','Pretendard',monospace; color:#7D838C; }
+.gl .card .gt3 { margin-top:36px; font:600 36px/1.45 'Pretendard'; color:#D3D0CA; }
+.gl .card .gt4 { margin-top:30px; }
+</style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <div class="stage" id="open-stage"><div class="hsec" style="color:#9AA3AE">들어가며</div><div class="htitle">인스타 자동 포스팅</div><div class="el shot" id="open-post" style="left:200px; top:214px; width:410px; height:572px;"><img src="assets/img/post-screen.png" alt=""><div class="mask" style="left:33.5%; top:3.5%; width:9.0%; height:4.0%;"></div></div><div class="el win" id="open-run" style="left:700px; top:250px; width:1060px; height:190px;"><div class="bar" data-layout-ignore><i></i><i></i><i></i><b>터미널</b></div><div class="body"><div class="ln d" id="open-run-l0"><span class="mk"></span><span class="tx">$ uv run autopost queue.json</span></div><div class="ln g" id="open-run-l1"><span class="mk"></span><span class="tx">first-post: posted (18233985166331147)</span></div><div class="ln d" id="open-run-l2"><span class="mk"></span><span class="tx">exit 0</span></div></div></div><div class="el big" id="open-nine" style="left:700px; top:520px; width:1060px; height:200px;"><div class="bt" style="font-size:60px">그 전에, 아홉 번 틀렸습니다</div></div><div class="el" id="open-s1" style="left:128px; top:230px; width:812px; height:300px;"><div class="box sit"><div class="k">이런 적 있으신가요</div><div class="t">테스트는 전부 통과했는데<br>실제로 돌리니 안 된다</div></div></div><div class="el" id="open-s2" style="left:980px; top:230px; width:812px; height:300px;"><div class="box sit"><div class="k">아니면 이런 적은요</div><div class="t">내 컴퓨터에선 잘 돌던 코드가<br>서버에선 이상하게 움직인다</div></div></div><div class="el big" id="open-q" style="left:128px; top:590px; width:1664px; height:170px;"><div class="bt" style="font-size:56px">실패는 어디서, 얼마나 일찍 겪어야 할까?</div></div></div>
+  </div>
+  <script>
+    gsap.set(["#open-post", "#open-run", "#open-nine", "#open-s1", "#open-s2", "#open-q"], {opacity:0, y:14});
+    gsap.set(["#open-run-l0 .tx", "#open-run-l1 .tx", "#open-run-l2 .tx", "#open-run-l0 .mk", "#open-run-l1 .mk", "#open-run-l2 .mk"], {opacity:0});
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#open-stage", {opacity:0, duration:0.35, ease:"power1.in"}, 35.770);
+    tl.to("#open-post", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 0.600);
+    tl.to("#open-run", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 4.060);
+    tl.to(["#open-run-l0 .tx", "#open-run-l1 .tx", "#open-run-l2 .tx"], {opacity:1, duration:0.25, stagger:0.035}, 4.180);
+    tl.to(["#open-run-l1 .mk"], {opacity:1, duration:0.3, ease:"power2.out"}, 8.430);
+    tl.to("#open-nine", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 11.775);
+    tl.to("#open-post", {opacity:0, duration:0.3, ease:'power2.in'}, 14.485);
+    tl.to("#open-run", {opacity:0, duration:0.3, ease:'power2.in'}, 14.485);
+    tl.to("#open-nine", {opacity:0, duration:0.3, ease:'power2.in'}, 14.485);
+    tl.to("#open-s1", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 14.885);
+    tl.to("#open-s2", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 19.990);
+    tl.to("#open-q", {opacity:1, y:0, duration:0.45, ease:'power2.out'}, 31.785);
+    window.__timelines["open"] = tl;
+  </script>
+</template>
