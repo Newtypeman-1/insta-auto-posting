@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/newtypeman/claudeProjects/insta
+configfile: pyproject.toml
+testpaths: tests
+collected 34 items
+
+tests/test_add_post.py .......                                           [ 20%]
+tests/test_cli.py ...                                                    [ 29%]
+tests/test_graph_api.py .........                                        [ 55%]
+tests/test_run_due.py .........                                          [ 82%]
+tests/test_validation.py ......                                          [100%]
+
+============================== 34 passed in 0.06s ==============================

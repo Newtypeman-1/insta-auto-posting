@@ -1,0 +1,135 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/newtypeman/claudeProjects/insta
+configfile: pyproject.toml
+collected 9 items
+
+tests/test_graph_api.py ......FFF                                        [100%]
+
+=================================== FAILURES ===================================
+_ test_account_level_error_is_not_blamed_on_the_post[200-API access blocked.] __
+
+code = 200, message = 'API access blocked.'
+
+    @pytest.mark.parametrize("code, message", [
+        (200, "API access blocked."),
+        (368, "The action attempted has been deemed abusive or is otherwise disallowed"),
+        (4, "Application request limit reached"),
+    ])
+    def test_account_level_error_is_not_blamed_on_the_post(code, message):
+        http = FakeHttp({
+            ("POST", f"{BASE}/17841400000000000/media"): [{
+                "error": {"message": message, "type": "OAuthException", "code": code}
+            }],
+        })
+    
+        with pytest.raises(AccountError, match=f"code {code}"):
+>           make_publisher(http).publish("https://example.com/cat.jpg", "첫 자동 포스팅")
+
+tests/test_graph_api.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/autopost/graph_api.py:24: in publish
+    container = self._call("POST", f"{self.user_id}/media",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <autopost.graph_api.GraphApiPublisher object at 0x108d407c0>
+method = 'POST', path = '17841400000000000/media'
+params = {'image_url': 'https://example.com/cat.jpg', 'caption': '첫 자동 포스팅'}
+
+    def _call(self, method, path, params):
+        body = self.http.request(method, f"{self.base}/{path}",
+                                 {**params, "access_token": self.access_token})
+        if "error" in body:
+            error = body["error"]
+            if error.get("code") == 190:
+                raise AuthError(f"{error.get('message')} (code 190)")
+>           raise PublishError(f"{error.get('message')} (code {error.get('code')})")
+E           autopost.errors.PublishError: API access blocked. (code 200)
+
+src/autopost/graph_api.py:49: PublishError
+_ test_account_level_error_is_not_blamed_on_the_post[368-The action attempted has been deemed abusive or is otherwise disallowed] _
+
+code = 368
+message = 'The action attempted has been deemed abusive or is otherwise disallowed'
+
+    @pytest.mark.parametrize("code, message", [
+        (200, "API access blocked."),
+        (368, "The action attempted has been deemed abusive or is otherwise disallowed"),
+        (4, "Application request limit reached"),
+    ])
+    def test_account_level_error_is_not_blamed_on_the_post(code, message):
+        http = FakeHttp({
+            ("POST", f"{BASE}/17841400000000000/media"): [{
+                "error": {"message": message, "type": "OAuthException", "code": code}
+            }],
+        })
+    
+        with pytest.raises(AccountError, match=f"code {code}"):
+>           make_publisher(http).publish("https://example.com/cat.jpg", "첫 자동 포스팅")
+
+tests/test_graph_api.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/autopost/graph_api.py:24: in publish
+    container = self._call("POST", f"{self.user_id}/media",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <autopost.graph_api.GraphApiPublisher object at 0x108d40c00>
+method = 'POST', path = '17841400000000000/media'
+params = {'image_url': 'https://example.com/cat.jpg', 'caption': '첫 자동 포스팅'}
+
+    def _call(self, method, path, params):
+        body = self.http.request(method, f"{self.base}/{path}",
+                                 {**params, "access_token": self.access_token})
+        if "error" in body:
+            error = body["error"]
+            if error.get("code") == 190:
+                raise AuthError(f"{error.get('message')} (code 190)")
+>           raise PublishError(f"{error.get('message')} (code {error.get('code')})")
+E           autopost.errors.PublishError: The action attempted has been deemed abusive or is otherwise disallowed (code 368)
+
+src/autopost/graph_api.py:49: PublishError
+_ test_account_level_error_is_not_blamed_on_the_post[4-Application request limit reached] _
+
+code = 4, message = 'Application request limit reached'
+
+    @pytest.mark.parametrize("code, message", [
+        (200, "API access blocked."),
+        (368, "The action attempted has been deemed abusive or is otherwise disallowed"),
+        (4, "Application request limit reached"),
+    ])
+    def test_account_level_error_is_not_blamed_on_the_post(code, message):
+        http = FakeHttp({
+            ("POST", f"{BASE}/17841400000000000/media"): [{
+                "error": {"message": message, "type": "OAuthException", "code": code}
+            }],
+        })
+    
+        with pytest.raises(AccountError, match=f"code {code}"):
+>           make_publisher(http).publish("https://example.com/cat.jpg", "첫 자동 포스팅")
+
+tests/test_graph_api.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/autopost/graph_api.py:24: in publish
+    container = self._call("POST", f"{self.user_id}/media",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <autopost.graph_api.GraphApiPublisher object at 0x108cae550>
+method = 'POST', path = '17841400000000000/media'
+params = {'image_url': 'https://example.com/cat.jpg', 'caption': '첫 자동 포스팅'}
+
+    def _call(self, method, path, params):
+        body = self.http.request(method, f"{self.base}/{path}",
+                                 {**params, "access_token": self.access_token})
+        if "error" in body:
+            error = body["error"]
+            if error.get("code") == 190:
+                raise AuthError(f"{error.get('message')} (code 190)")
+>           raise PublishError(f"{error.get('message')} (code {error.get('code')})")
+E           autopost.errors.PublishError: Application request limit reached (code 4)
+
+src/autopost/graph_api.py:49: PublishError
+=========================== short test summary info ============================
+FAILED tests/test_graph_api.py::test_account_level_error_is_not_blamed_on_the_post[200-API access blocked.]
+FAILED tests/test_graph_api.py::test_account_level_error_is_not_blamed_on_the_post[368-The action attempted has been deemed abusive or is otherwise disallowed]
+FAILED tests/test_graph_api.py::test_account_level_error_is_not_blamed_on_the_post[4-Application request limit reached]
+========================= 3 failed, 6 passed in 0.03s ==========================

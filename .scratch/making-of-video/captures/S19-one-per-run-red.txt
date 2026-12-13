@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/newtypeman/claudeProjects/insta
+configfile: pyproject.toml
+testpaths: tests
+collected 34 items
+
+tests/test_add_post.py .......                                           [ 20%]
+tests/test_cli.py ...                                                    [ 29%]
+tests/test_graph_api.py .........                                        [ 55%]
+tests/test_run_due.py ........F                                          [ 82%]
+tests/test_validation.py ......                                          [100%]
+
+=================================== FAILURES ===================================
+_______ test_one_run_posts_at_most_one_item_and_leaves_the_rest_waiting ________
+
+tmp_path = PosixPath('/private/var/folders/qg/9gmh247s7ps21klz_92yhj040000gn/T/pytest-of-newtypeman/pytest-43/test_one_run_posts_at_most_one0')
+
+    def test_one_run_posts_at_most_one_item_and_leaves_the_rest_waiting(tmp_path):
+        queue = tmp_path / "queue.json"
+        write_queue(queue, [
+            {"id": "a", "image_url": "https://example.com/a.jpg", "caption": "첫째",
+             "scheduled_at": "2026-11-04T10:00:00+00:00"},
+            {"id": "b", "image_url": "https://example.com/b.jpg", "caption": "둘째",
+             "scheduled_at": "2026-11-04T10:30:00+00:00"},
+            {"id": "c", "image_url": "https://example.com/c.jpg", "caption": "셋째",
+             "scheduled_at": "2026-11-04T11:00:00+00:00"},
+        ])
+        publisher = FakePublisher()
+    
+        run_due(queue, publisher, NOW)
+    
+>       assert publisher.published == [("https://example.com/a.jpg", "첫째")]
+E       AssertionError: assert [('https://ex...c.jpg', '셋째')] == [('https://ex...a.jpg', '첫째')]
+E         
+E         Left contains 2 more items, first extra item: ('https://example.com/b.jpg', '둘째')
+E         Use -v to get more diff
+
+tests/test_run_due.py:206: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_run_due.py::test_one_run_posts_at_most_one_item_and_leaves_the_rest_waiting
+========================= 1 failed, 33 passed in 0.08s =========================

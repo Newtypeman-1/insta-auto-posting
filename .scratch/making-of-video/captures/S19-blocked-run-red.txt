@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/newtypeman/claudeProjects/insta
+configfile: pyproject.toml
+collected 8 items
+
+tests/test_run_due.py .......F                                           [100%]
+
+=================================== FAILURES ===================================
+_____________ test_blocked_account_leaves_posts_waiting_and_stops ______________
+
+tmp_path = PosixPath('/private/var/folders/qg/9gmh247s7ps21klz_92yhj040000gn/T/pytest-of-newtypeman/pytest-40/test_blocked_account_leaves_po0')
+
+    def test_blocked_account_leaves_posts_waiting_and_stops(tmp_path):
+        queue = tmp_path / "queue.json"
+        write_queue(queue, [
+            {"id": "first", "image_url": "https://example.com/cat.jpg",
+             "caption": "첫 글", "scheduled_at": "2026-11-04T10:00:00+00:00"},
+        ])
+    
+>       with pytest.raises(AccountError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE AccountError
+
+tests/test_run_due.py:185: Failed
+=========================== short test summary info ============================
+FAILED tests/test_run_due.py::test_blocked_account_leaves_posts_waiting_and_stops
+========================= 1 failed, 7 passed in 0.04s ==========================

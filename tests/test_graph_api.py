@@ -1,6 +1,6 @@
 import pytest
 
-from autopost.errors import AuthError, PublishError
+from autopost.errors import AccountError, AuthError, PublishError
 from autopost.graph_api import GraphApiPublisher
 
 BASE = "https://graph.facebook.com/v27.0"
@@ -118,4 +118,20 @@ def test_expired_token_raises_auth_error():
     })
 
     with pytest.raises(AuthError, match="Session has expired"):
+        make_publisher(http).publish("https://example.com/cat.jpg", "첫 자동 포스팅")
+
+
+@pytest.mark.parametrize("code, message", [
+    (200, "API access blocked."),
+    (368, "The action attempted has been deemed abusive or is otherwise disallowed"),
+    (4, "Application request limit reached"),
+])
+def test_account_level_error_is_not_blamed_on_the_post(code, message):
+    http = FakeHttp({
+        ("POST", f"{BASE}/17841400000000000/media"): [{
+            "error": {"message": message, "type": "OAuthException", "code": code}
+        }],
+    })
+
+    with pytest.raises(AccountError, match=f"code {code}"):
         make_publisher(http).publish("https://example.com/cat.jpg", "첫 자동 포스팅")

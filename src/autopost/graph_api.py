@@ -1,6 +1,9 @@
 import time
 
-from autopost.errors import AuthError, PublishError
+from autopost.errors import AccountError, AuthError, PublishError
+
+# 글이 아니라 계정·앱의 문제: 권한·차단(200), 호출 한도(4, 17, 32, 613), 정책상 임시 차단(368)
+ACCOUNT_ERROR_CODES = {4, 17, 32, 200, 368, 613}
 
 
 class GraphApiPublisher:
@@ -46,5 +49,7 @@ class GraphApiPublisher:
             error = body["error"]
             if error.get("code") == 190:
                 raise AuthError(f"{error.get('message')} (code 190)")
+            if error.get("code") in ACCOUNT_ERROR_CODES:
+                raise AccountError(f"{error.get('message')} (code {error.get('code')})")
             raise PublishError(f"{error.get('message')} (code {error.get('code')})")
         return body

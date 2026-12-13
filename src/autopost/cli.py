@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from autopost.adding import add_post
-from autopost.errors import AddError, AuthError
+from autopost.errors import AccountError, AddError, AuthError
 from autopost.graph_api import GraphApiPublisher
 from autopost.http import UrllibHttp, fetch_head
 from autopost.scheduler import run_due
@@ -67,6 +67,10 @@ def main(argv=None, fetch=fetch_head):
     except AuthError as error:
         print(f"토큰 문제로 중단 (글은 대기 상태로 남음): {error}", file=sys.stderr)
         print("Meta 대시보드에서 토큰을 새로 발급해 .env와 GitHub Secrets에 넣을 것", file=sys.stderr)
+        return 3
+    except AccountError as error:
+        print(f"계정·앱 문제로 중단 (글은 대기 상태로 남음): {error}", file=sys.stderr)
+        print("Meta 대시보드나 인스타 앱의 알림을 확인할 것. 풀릴 때까지 다음 실행도 같은 이유로 멈춘다", file=sys.stderr)
         return 3
     for post in json.loads(queue_path.read_text(encoding="utf-8")):
         if post.get("status") != before.get(post["id"]):
